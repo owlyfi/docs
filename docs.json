@@ -45,6 +45,7 @@
             "icon": "map",
             "pages": [
               "guide/concepts",
+              "guide/strategy-names",
               "guide/account-types",
               "guide/quick-start",
               "guide/asset-management",
@@ -137,6 +138,7 @@
             "icon": "map",
             "pages": [
               "ja/guide/concepts",
+              "ja/guide/strategy-names",
               "ja/guide/account-types",
               "ja/guide/quick-start",
               "ja/guide/asset-management",
@@ -221,6 +223,7 @@
             "icon": "map",
             "pages": [
               "ko/guide/concepts",
+              "ko/guide/strategy-names",
               "ko/guide/account-types",
               "ko/guide/quick-start",
               "ko/guide/asset-management",
@@ -305,6 +308,7 @@
             "icon": "map",
             "pages": [
               "es/guide/concepts",
+              "es/guide/strategy-names",
               "es/guide/account-types",
               "es/guide/quick-start",
               "es/guide/asset-management",
@@ -389,6 +393,7 @@
             "icon": "map",
             "pages": [
               "ru/guide/concepts",
+              "ru/guide/strategy-names",
               "ru/guide/account-types",
               "ru/guide/quick-start",
               "ru/guide/asset-management",
@@ -473,6 +478,7 @@
             "icon": "map",
             "pages": [
               "zh-hant/guide/concepts",
+              "zh-hant/guide/strategy-names",
               "zh-hant/guide/account-types",
               "zh-hant/guide/quick-start",
               "zh-hant/guide/asset-management",
@@ -557,6 +563,7 @@
             "icon": "map",
             "pages": [
               "zh/guide/concepts",
+              "zh/guide/strategy-names",
               "zh/guide/account-types",
               "zh/guide/quick-start",
               "zh/guide/asset-management",
