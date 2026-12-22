@@ -4,7 +4,7 @@ description: "Cómo leer el tipo, el número, el activo y las Whale Signals en e
 icon: "tag"
 ---
 
-El nombre de una estrategia de Owly es un código breve. Indica el tipo de estrategia, si utiliza Whale Signals y, cuando se especifica, el activo con el que opera. El nombre es el mismo en todos los idiomas.
+El nombre de una estrategia de Owly es un código breve. Indica el tipo de estrategia, si utiliza Whale Signals y, cuando lleva sufijo, el activo con el que opera. El nombre es el mismo en todos los idiomas.
 
 ## Formato del nombre
 
@@ -12,16 +12,15 @@ El nombre de una estrategia de Owly es un código breve. Indica el tipo de estra
 [W]<tipo><número>[-<activo>]
 ```
 
-Las partes entre corchetes son opcionales. `WT1-BTC` se descompone así:
+Las partes entre corchetes son opcionales. `WT101` se descompone así:
 
 | Parte | Significado |
 | --- | --- |
 | `W` Whale Signals | La estrategia utiliza Whale Signals |
 | `T` Tipo | Estrategia de tendencia |
-| `1` Número | La distingue de otras estrategias de la misma clase |
-| `BTC` Activo | La estrategia opera con BTC |
+| `101` Número | La distingue de otras estrategias de la misma clase |
 
-En conjunto, `WT1-BTC` es una estrategia de tendencia sobre BTC que utiliza Whale Signals.
+En conjunto, `WT101` es una estrategia de tendencia que utiliza Whale Signals. No lleva sufijo de activo, por lo que opera con su activo predeterminado, BTC.
 
 ## Whale Signals
 
@@ -39,28 +38,28 @@ Una `W` delante del tipo significa que la estrategia utiliza Whale Signals. Las 
 
 ## Número
 
-El número distingue las estrategias de una misma clase. No indica un puesto en una clasificación, una puntuación ni una versión.
+El número distingue las estrategias de una misma clase. No indica un puesto en una clasificación, una puntuación ni una versión. Los números tienen tres cifras y empiezan en 101.
 
 ## Activo
 
-El activo aparece después del guion, como en `-BTC`.
+El sufijo de activo es opcional. Un nombre sin sufijo significa que la estrategia opera con su activo predeterminado. En el caso de `WT101`, es BTC.
 
-Los mercados HIP-3 funcionan en DEX independientes dentro de Hyperliquid. En estos mercados, el nombre indica solo el activo, sin el DEX: por ejemplo, una estrategia sobre NVDA podría escribirse `WT1-NVDA`.
+La misma estrategia con otro activo lleva el activo después de un guion. Por ejemplo, `WT101` sobre NVDA se escribiría `WT101-NVDA`.
 
-Si el nombre no incluye un activo, no indica con qué activo opera la estrategia.
+NVDA es un activo de un mercado HIP-3. Los mercados HIP-3 funcionan en DEX independientes dentro de Hyperliquid; el sufijo indica solo el activo, sin el DEX.
 
 ## Ejemplos
 
 <Note>
-Salvo `WT1-BTC`, los nombres de esta página solo ilustran el formato. No son estrategias existentes.
+Salvo `WT101`, los nombres de esta página solo ilustran el formato. No son estrategias existentes.
 </Note>
 
 | Nombre | Significado |
 | --- | --- |
-| `WT1-BTC` | Estrategia de tendencia, número 1, sobre BTC, con Whale Signals |
-| `T1` | Estrategia de tendencia, número 1; sin activo indicado |
-| `N2-ETH` | Estrategia neutral, número 2, sobre ETH |
-| `WT1-NVDA` | Estrategia de tendencia, número 1, sobre NVDA, con Whale Signals; el DEX no se indica |
-| `X1` | Estrategia mixta, número 1; sin activo indicado |
+| `WT101` | Estrategia de tendencia, número 101, con Whale Signals, sobre su activo predeterminado, BTC |
+| `WT101-NVDA` | La misma estrategia sobre NVDA; el DEX no se indica |
+| `T102` | Estrategia de tendencia, número 102, sobre su activo predeterminado |
+| `N101-ETH` | Estrategia neutral, número 101, sobre ETH |
+| `X101` | Estrategia mixta, número 101, sobre su activo predeterminado |
 
 El nombre de una estrategia describe su clase y no dice nada sobre sus resultados ni su riesgo; consulta [Gestión de riesgos](/es/advantages/risk-management).

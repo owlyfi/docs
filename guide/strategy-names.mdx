@@ -4,7 +4,7 @@ description: "Read the type, number, asset, and whale signals in an Owly strateg
 icon: "tag"
 ---
 
-An Owly strategy name is a short code. It shows the type of strategy, whether it uses whale signals, and, where stated, the asset it trades. The name is the same in every language.
+An Owly strategy name is a short code. It shows the type of strategy, whether it uses whale signals, and, where a suffix is added, the asset it trades. The name is the same in every language.
 
 ## Name Format
 
@@ -12,16 +12,15 @@ An Owly strategy name is a short code. It shows the type of strategy, whether it
 [W]<type><number>[-<asset>]
 ```
 
-Parts in square brackets are optional. `WT1-BTC` breaks down as follows:
+Parts in square brackets are optional. `WT101` breaks down as follows:
 
 | Part | Meaning |
 | --- | --- |
 | `W` Whale signals | The strategy uses whale signals |
 | `T` Type | Trend strategy |
-| `1` Number | Tells it apart from other strategies of the same kind |
-| `BTC` Asset | The strategy trades BTC |
+| `101` Number | Tells it apart from other strategies of the same kind |
 
-Read together, `WT1-BTC` is a trend strategy on BTC that uses whale signals.
+Read together, `WT101` is a trend strategy that uses whale signals. It has no asset suffix, so it trades its default asset, BTC.
 
 ## Whale Signals
 
@@ -39,28 +38,28 @@ A `W` in front of the type means that the strategy uses whale signals. Whale sig
 
 ## Number
 
-The number tells strategies of the same kind apart. It is not a rank, a score, or a version.
+The number tells strategies of the same kind apart. It is not a rank, a score, or a version. Numbers have three digits and start at 101.
 
 ## Asset
 
-The asset follows the hyphen, as in `-BTC`.
+The asset suffix is optional. A name without a suffix means that the strategy trades its default asset. For `WT101`, that is BTC.
 
-HIP-3 markets run on separate DEXs within Hyperliquid. For these markets, the name gives only the asset, without the DEX: for example, a strategy on NVDA could be written `WT1-NVDA`.
+The same strategy on another asset has the asset after a hyphen. For example, `WT101` on NVDA would be written `WT101-NVDA`.
 
-If a name has no asset, it does not say which asset the strategy trades.
+NVDA is an asset of a HIP-3 market. HIP-3 markets run on separate DEXs within Hyperliquid; the suffix gives only the asset, without the DEX.
 
 ## Examples
 
 <Note>
-Except for `WT1-BTC`, the names on this page only illustrate the format. They are not existing strategies.
+Except for `WT101`, the names on this page only illustrate the format. They are not existing strategies.
 </Note>
 
 | Name | Meaning |
 | --- | --- |
-| `WT1-BTC` | Trend strategy, number 1, on BTC, using whale signals |
-| `T1` | Trend strategy, number 1; no asset stated |
-| `N2-ETH` | Neutral strategy, number 2, on ETH |
-| `WT1-NVDA` | Trend strategy, number 1, on NVDA, using whale signals; the DEX is not stated |
-| `X1` | Mix strategy, number 1; no asset stated |
+| `WT101` | Trend strategy, number 101, using whale signals, on its default asset BTC |
+| `WT101-NVDA` | The same strategy on NVDA; the DEX is not stated |
+| `T102` | Trend strategy, number 102, on its default asset |
+| `N101-ETH` | Neutral strategy, number 101, on ETH |
+| `X101` | Mix strategy, number 101, on its default asset |
 
 A strategy name describes the kind of strategy and says nothing about its results or risk; see [Risk Management](/advantages/risk-management).
