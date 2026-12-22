@@ -1,0 +1,66 @@
+---
+title: "Nombres de las estrategias"
+description: "Cómo leer el tipo, el número, el activo y las Whale Signals en el nombre de una estrategia de Owly"
+icon: "tag"
+---
+
+El nombre de una estrategia de Owly es un código breve. Indica el tipo de estrategia, si utiliza Whale Signals y, cuando se especifica, el activo con el que opera. El nombre es el mismo en todos los idiomas.
+
+## Formato del nombre
+
+```text
+[W]<tipo><número>[-<activo>]
+```
+
+Las partes entre corchetes son opcionales. `WT1-BTC` se descompone así:
+
+| Parte | Significado |
+| --- | --- |
+| `W` Whale Signals | La estrategia utiliza Whale Signals |
+| `T` Tipo | Estrategia de tendencia |
+| `1` Número | La distingue de otras estrategias de la misma clase |
+| `BTC` Activo | La estrategia opera con BTC |
+
+En conjunto, `WT1-BTC` es una estrategia de tendencia sobre BTC que utiliza Whale Signals.
+
+## Whale Signals
+
+Una `W` delante del tipo significa que la estrategia utiliza Whale Signals. Las Whale Signals muestran la actividad de grandes participantes del mercado, conocidos como ballenas; Owly las presenta como Hyperliquid Whales, Wall Street Whales y Onchain Whales.
+
+## Tipos de estrategia
+
+| Tipo | Qué hace esta clase de estrategia |
+| --- | --- |
+| `T` Tendencia | Sigue un movimiento sostenido del precio, al alza o a la baja. |
+| `N` Neutral | Mantiene posiciones que se compensan entre sí para depender menos de la dirección del mercado. |
+| `A` Arbitraje | Opera con las diferencias de precio entre mercados o instrumentos relacionados. |
+| `M` Creador de mercado | Coloca órdenes de compra y de venta en ambos lados del mercado y opera con el diferencial entre ellas. |
+| `X` Mixta | Combina varios de estos enfoques. |
+
+## Número
+
+El número distingue las estrategias de una misma clase. No indica un puesto en una clasificación, una puntuación ni una versión.
+
+## Activo
+
+El activo aparece después del guion, como en `-BTC`.
+
+Los mercados HIP-3 funcionan en DEX independientes dentro de Hyperliquid. En estos mercados, el nombre indica solo el activo, sin el DEX: por ejemplo, una estrategia sobre NVDA podría escribirse `WT1-NVDA`.
+
+Si el nombre no incluye un activo, no indica con qué activo opera la estrategia.
+
+## Ejemplos
+
+<Note>
+Salvo `WT1-BTC`, los nombres de esta página solo ilustran el formato. No son estrategias existentes.
+</Note>
+
+| Nombre | Significado |
+| --- | --- |
+| `WT1-BTC` | Estrategia de tendencia, número 1, sobre BTC, con Whale Signals |
+| `T1` | Estrategia de tendencia, número 1; sin activo indicado |
+| `N2-ETH` | Estrategia neutral, número 2, sobre ETH |
+| `WT1-NVDA` | Estrategia de tendencia, número 1, sobre NVDA, con Whale Signals; el DEX no se indica |
+| `X1` | Estrategia mixta, número 1; sin activo indicado |
+
+El nombre de una estrategia describe su clase y no dice nada sobre sus resultados ni su riesgo; consulta [Gestión de riesgos](/es/advantages/risk-management).
