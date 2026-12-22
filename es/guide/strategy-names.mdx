@@ -1,65 +1,105 @@
 ---
 title: "Nombres de las estrategias"
-description: "Cómo leer el tipo, el número, el activo y las Whale Signals en el nombre de una estrategia de Owly"
+description: "Cómo leer la línea de estrategia, el prefijo de Whale Signals, la cobertura de activos y el número secuencial en un código de Owly"
 icon: "tag"
 ---
 
-El nombre de una estrategia de Owly es un código breve. Indica el tipo de estrategia, si utiliza Whale Signals y, cuando lleva sufijo, el activo con el que opera. El nombre es el mismo en todos los idiomas.
+Esta convención se aplica exclusivamente a las **estrategias sistemáticas propias de Owly**. En lugar de identificadores correlativos sin significado, cada estrategia usa un código compacto de dos bloques (`[Letras][Tres dígitos]`), idéntico en todos los idiomas y fácil de distinguir de los tickers de mercado en un terminal de trading.
 
-## Formato del nombre
+De un vistazo, el código indica tres elementos: el **motor de rentabilidad**, si integra **Owly Whale Signals** y su **amplitud de cobertura de activos**, lo que facilita comprender el estilo de cada estrategia y construir una cartera diversificada.
+
+## Sintaxis estándar
 
 ```text
-[W]<tipo><número>[-<activo>]
+[W]<Línea><Cobertura><Número>
 ```
 
-Las partes entre corchetes son opcionales. `WT101` se descompone así:
+El código consta de dos bloques sin sufijo de activo con guion: un bloque de letras (`[W]` + `<Línea>`) seguido directamente de tres dígitos (`<Cobertura>` + `<Número>`). Los elementos entre corchetes son opcionales.
+
+Tomando `WT101` como ejemplo:
 
 | Parte | Significado |
 | --- | --- |
-| `W` Whale Signals | La estrategia utiliza Whale Signals |
-| `T` Tipo | Estrategia de tendencia |
-| `101` Número | La distingue de otras estrategias de la misma clase |
+| `W` | Prefijo opcional de Whale Signals — integra el motor de Whale Signals de Owly |
+| `T` | Línea de producto — Tendencia (Trend) |
+| `1` | Dígito de centenas — Cobertura enfocada (`1xx`, activo único o `≤ 10` activos) |
+| `01` | Últimos dos dígitos — número secuencial de pares (`01–99`) dentro de la misma línea y cobertura |
 
-En conjunto, `WT101` es una estrategia de tendencia que utiliza Whale Signals. No lleva sufijo de activo, por lo que opera con su activo predeterminado, BTC.
+En conjunto, `WT101` es una estrategia de tendencia enfocada impulsada por Whale Signals. Las distintas estrategias de activo único dentro de una misma línea reciben números secuenciales equivalentes en lugar de sufijos con guion: por ejemplo, `WT101` para BTC y `WT102` para ETH.
 
-## Whale Signals
+## Seis líneas de producto
 
-Una `W` delante del tipo significa que la estrategia utiliza Whale Signals. Las Whale Signals muestran la actividad de grandes participantes del mercado, conocidos como ballenas; Owly las presenta como Hyperliquid Whales, Wall Street Whales y Onchain Whales.
+Owly agrupa sus estrategias propias en seis líneas mutuamente excluyentes y colectivamente exhaustivas (MECE) —cinco líneas atómicas y una capa compuesta— organizadas en cuatro fuentes de rentabilidad ortogonales:
 
-## Tipos de estrategia
-
-| Tipo | Qué hace esta clase de estrategia |
-| --- | --- |
-| `T` Tendencia | Sigue un movimiento sostenido del precio, al alza o a la baja. |
-| `N` Neutral | Mantiene posiciones que se compensan entre sí para depender menos de la dirección del mercado. |
-| `A` Arbitraje | Opera con las diferencias de precio entre mercados o instrumentos relacionados. |
-| `M` Creador de mercado | Coloca órdenes de compra y de venta en ambos lados del mercado y opera con el diferencial entre ellas. |
-| `X` Mixta | Combina varios de estos enfoques. |
-
-## Número
-
-El número distingue las estrategias de una misma clase. No indica un puesto en una clasificación, una puntuación ni una versión. Los números tienen tres cifras y empiezan en 101.
-
-## Activo
-
-El sufijo de activo es opcional. Un nombre sin sufijo significa que la estrategia opera con su activo predeterminado. En el caso de `WT101`, es BTC.
-
-La misma estrategia con otro activo lleva el activo después de un guion. Por ejemplo, `WT101` sobre NVDA se escribiría `WT101-NVDA`.
-
-NVDA es un activo de un mercado HIP-3. Los mercados HIP-3 funcionan en DEX independientes dentro de Hyperliquid; el sufijo indica solo el activo, sin el DEX.
-
-## Ejemplos
+| Capa de rentabilidad | Línea | Mecanismo y perfil riesgo-rentabilidad |
+| --- | --- | --- |
+| **Direccional** (swing de frecuencia media-baja) | `T` **Tendencia** (Trend) | Seguimiento tendencial de horas a semanas para capturar movimientos direccionales sostenidos al alza o a la baja. Baja rotación, alta capacidad y elevada elasticidad, asumiendo retrocesos normales de tendencia. |
+| **Direccional** (micro ultra corto plazo) | `S` **Scalping** | Ejecución direccional de segundos a minutos sobre desequilibrios del libro de órdenes, choques de liquidez y micromovimientos. Entradas y salidas rápidas con stop-loss estricto; sensible a comisiones y latencia. |
+| **No direccional / Valor relativo** (transversal) | `N` **Neutral** | Ordena activos de forma transversal, comprando las cestas más fuertes y vendiendo en corto las más débiles para aislar la dirección del mercado y capturar dispersión factorial. Diversificada y de capacidad media-alta. |
+| **No direccional / Valor relativo** (convergencia y carry) | `A` **Arbitraje y Valor Relativo** (Arbitrage & Relative Value) | Busca la reversión de primas/descuentos, desajustes de precio fuera de horario o de oráculos y carry de tasas de financiación. Menor volatilidad y baja correlación con la dirección del mercado. |
+| **Provisión de liquidez** (pasiva bilateral) | `M` **Creación de mercado** (Market Making) | No predice la dirección del mercado; cotiza pasivamente en compra y venta gestionando inventario de forma dinámica para capturar el diferencial y la prima de liquidez. Alta frecuencia y precisión, con techo de capacidad definido. |
+| **Capa multiestrategia** | `X` **Multiestrategia** (Cross-Strategy) | Cartera compuesta todoterreno que combina varias estrategias atómicas ortogonales de baja correlación para suavizar la curva de capital y mejorar el rendimiento ajustado al riesgo. |
 
 <Note>
-Salvo `WT101`, los nombres de esta página solo ilustran el formato. No son estrategias existentes.
+Las estrategias `A` (**Arbitraje y Valor Relativo**) son modelos de arbitraje estadístico y valor relativo; **no están libres de riesgo ni garantizan el capital**. Siguen expuestas a retrocesos, desacople estructural de precios y cambios en las reglas del mercado.
 </Note>
 
-| Nombre | Significado |
-| --- | --- |
-| `WT101` | Estrategia de tendencia, número 101, con Whale Signals, sobre su activo predeterminado, BTC |
-| `WT101-NVDA` | La misma estrategia sobre NVDA; el DEX no se indica |
-| `T102` | Estrategia de tendencia, número 102, sobre su activo predeterminado |
-| `N101-ETH` | Estrategia neutral, número 101, sobre ETH |
-| `X101` | Estrategia mixta, número 101, sobre su activo predeterminado |
+## Prefijo de Whale Signals (`W`)
 
-El nombre de una estrategia describe su clase y no dice nada sobre sus resultados ni su riesgo; consulta [Gestión de riesgos](/es/advantages/risk-management).
+- Toda estrategia atómica cuya señal principal o módulo de control de riesgos integre el motor propietario **Whale Signals** de Owly (actividad de grandes participantes en Hyperliquid Whales, Wall Street Whales y Onchain Whales) lleva el prefijo **`W`** delante de la letra de línea, como `WT101`, `WT102`, `WN201` y `WN301`.
+- Esto distingue claramente las variantes con señales de ballenas de las versiones base estándar sin ellas (como `T101`, `N201` y `N301`).
+- **`X` (Multiestrategia) no lleva prefijo `W`**: al ser ya un contenedor de varios motores, se numera directamente como `X301` para mantener la brevedad y coherencia.
+- **Como máximo una letra de prefijo**: nunca se concatenan multiplicadores de apalancamiento, niveles de riesgo ni letras de versión dentro del código.
+
+## Reglas de los tres dígitos
+
+Los tres dígitos solo reflejan la cobertura de activos y la identificación entre pares. **Los números nunca indican rentabilidad esperada, calidad, clasificación ni orden de lanzamiento.**
+
+### Centenas: amplitud de cobertura (`1` / `2` / `3`)
+
+| Rango | Nivel | Cobertura de activos |
+| --- | --- | --- |
+| `1xx` (`101–199`) | **Enfocada** (Focused) | Un único activo principal o un conjunto selecto de `≤ 10` activos. |
+| `2xx` (`201–299`) | **Amplia de un solo mercado** (Single-Market Broad) | Más de `10` activos (`> 10`) dentro de una sola clase de activo (por ejemplo, una cesta amplia solo cripto o una cesta amplia de finanzas tradicionales / renta variable y materias primas). |
+| `3xx` (`301–399`) | **Multimercado** (Cross-Market) | Combina activos cripto con mercados tradicionales como renta variable y materias primas en múltiples centros de negociación. |
+
+### Últimos dos dígitos: número de pares (`01–99`)
+
+- Sirven únicamente para diferenciar distintos activos objetivo o modelos independientes dentro de la misma línea y el mismo nivel de cobertura.
+- Son **estrictamente equivalentes entre sí** y no implican sustitución entre versiones ni jerarquía.
+- **Ejemplos**: En tendencia enfocada con Whale Signals, BTC es **`WT101`** y ETH es **`WT102`**. En arbitraje enfocado, el arbitraje de primas/descuentos entre activos es **`A101`** y el carry de financiación sobre índices es **`A102`**.
+
+## Tabla de ejemplos
+
+<Note>
+Salvo las estrategias ya activas (como `WT101`), los códigos siguientes ilustran la convención de nombres y no representan un compromiso de lanzamiento ni una garantía de resultados.
+</Note>
+
+| Código | Línea y cobertura | Ejemplo descriptivo |
+| --- | --- | --- |
+| `WT101` | Enfocada · Tendencia + Whale Signals | Tendencia BTC con Whale Signals |
+| `WT102` | Enfocada · Tendencia + Whale Signals | Tendencia ETH con Whale Signals |
+| `S101` | Enfocada · Scalping | Scalping micro de libro de órdenes |
+| `WN201` | Amplia de un solo mercado · Neutral + Whale Signals | Neutral transversal cripto (versión base estándar: `N201`) |
+| `WN301` | Multimercado · Neutral + Whale Signals | Neutral todoterreno multimercado (versión base estándar: `N301`) |
+| `A101` | Enfocada · Arbitraje y Valor Relativo | Arbitraje de prima/descuento entre activos |
+| `A102` | Enfocada · Arbitraje y Valor Relativo | Carry de tasa de financiación sobre índices |
+| `A201` | Amplia de un solo mercado · Arbitraje y Valor Relativo | Reversión de precios fuera de horario en mercados tradicionales |
+| `M101` | Enfocada · Creación de mercado | Creación de mercado en capas externas de liquidez |
+| `X301` | Multimercado · Multiestrategia | Cartera compuesta multimercado todoterreno |
+
+## Atributos dinámicos fuera del código
+
+Los atributos que cambian con el mercado o la configuración del usuario se muestran en la página de detalle de la estrategia, no en el código:
+
+- **Universo de activos y resumen**: Se muestran en el subtítulo y en las etiquetas de filtro (como `BTC`, `ETH`, `Crypto`, `TradFi` y `Cross-Market`).
+- **Capacidad de capital y mínimo recomendado**: Dado que la liquidez on-chain varía dinámicamente, no se codifican en el nombre; consulta la barra de capacidad en vivo y el mínimo orientativo en la página de la estrategia.
+- **Exposición al riesgo / niveles de apalancamiento** (como `0.3×`, `0.6×`, `1.0×`): Se seleccionan como perfiles de ejecución al asignar capital y no ocupan nuevos códigos de estrategia.
+
+## Versiones y retirada permanente
+
+- **Mejoras rutinarias**: Las optimizaciones habituales del motor y los ajustes de control de riesgos conservan el mismo código y se registran en las notas de actualización.
+- **Saltos generacionales**: Cuando una actualización mayor del algoritmo sustituye directamente a la versión anterior, se mantiene el código original (indicando la generación, por ejemplo `Gen 2`) para preservar la continuidad del historial.
+- **Retirada permanente**: Cuando una estrategia deja de operar, su código pasa a estado **`Retired`** y se archiva de forma permanente sin reutilizarse jamás, garantizando la auditabilidad del historial.
+
+El código describe el motor de rentabilidad, la fuente de señales y la cobertura de activos; no indica resultados futuros ni nivel de riesgo. Consulta [Gestión de riesgos](/es/advantages/risk-management).

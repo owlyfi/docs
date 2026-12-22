@@ -1,65 +1,105 @@
 ---
 title: "Strategy Names"
-description: "Read the type, number, asset, and whale signals in an Owly strategy name"
+description: "How to read the product line, Whale Signals prefix, coverage breadth, and sequence number in an Owly strategy code"
 icon: "tag"
 ---
 
-An Owly strategy name is a short code. It shows the type of strategy, whether it uses whale signals, and, where a suffix is added, the asset it trades. The name is the same in every language.
+This convention applies to **Owly's in-house systematic strategies**. Rather than using arbitrary sequential IDs, every strategy uses a compact, two-block code (`[Letters][Three Digits]`) that is identical across all languages and visually distinct from market tickers.
 
-## Name Format
+At a glance, a strategy code tells you three things: its **return engine**, whether it integrates **Owly Whale Signals**, and its **asset coverage breadth**—helping you read strategy style quickly and assemble a diversified portfolio.
+
+## Standard Syntax
 
 ```text
-[W]<type><number>[-<asset>]
+[W]<Line><Breadth><Number>
 ```
 
-Parts in square brackets are optional. `WT101` breaks down as follows:
+The code has two blocks with no hyphenated asset suffix: a letter prefix (`[W]` + `<Line>`) followed directly by a three-digit number (`<Breadth>` + `<Number>`). Parts in square brackets are optional.
+
+Taking `WT101` as an example:
 
 | Part | Meaning |
 | --- | --- |
-| `W` Whale signals | The strategy uses whale signals |
-| `T` Type | Trend strategy |
-| `101` Number | Tells it apart from other strategies of the same kind |
+| `W` | Optional Whale Signals prefix — integrates Owly's Whale Signals engine |
+| `T` | Product line — Trend |
+| `1` | Hundreds digit — Focused coverage (`1xx`, single asset or `≤ 10` assets) |
+| `01` | Last two digits — peer sequence number (`01–99`) within the same line and breadth tier |
 
-Read together, `WT101` is a trend strategy that uses whale signals. It has no asset suffix, so it trades its default asset, BTC.
+Read together, `WT101` is a focused trend strategy powered by Whale Signals. Separate single-asset strategies in the same line receive peer sequence numbers rather than hyphenated ticker suffixes—for example, `WT101` for BTC and `WT102` for ETH.
 
-## Whale Signals
+## Six Product Lines
 
-A `W` in front of the type means that the strategy uses whale signals. Whale signals show the activity of large market participants, known as whales; Owly presents them as Hyperliquid Whales, Wall Street Whales, and Onchain Whales.
+Owly organizes its in-house strategies into six mutually exclusive, collectively exhaustive (MECE) lines—five atomic lines plus one composite portfolio layer—across four orthogonal return sources:
 
-## Strategy Types
+| Return Layer | Line | Mechanism & Risk/Return Profile |
+| --- | --- | --- |
+| **Directional** (medium-to-low frequency swing) | `T` **Trend** | Hourly-to-weekly trend-following timing that captures sustained directional moves up or down. Low turnover, high capacity, and strong upside elasticity, while accepting normal swing drawdowns. |
+| **Directional** (ultra-short-term micro) | `S` **Scalping** | Second-to-minute directional execution targeting order-book imbalances, liquidity shocks, and short-term micro-moves. Fast entry and exit with strict stop-losses; sensitive to fees and execution latency. |
+| **Non-Directional / Relative Pricing** (cross-sectional) | `N` **Neutral** | Ranks assets cross-sectionally, going long stronger baskets and short weaker baskets simultaneously to strip out market direction and capture factor dispersion. Broadly diversified with medium-to-high capacity. |
+| **Non-Directional / Relative Pricing** (convergence & carry) | `A` **Arbitrage & Relative Value** | Targets premium/discount mean reversion, off-hours or oracle pricing dislocations, and funding-rate carry. Lower volatility and low correlation with market direction. |
+| **Liquidity Provision** (two-sided passive) | `M` **Market Making** | Does not predict market direction; passively quotes both bid and ask sides while dynamically managing inventory to earn spreads and liquidity premia. High-frequency and precision-driven, with clear capacity limits. |
+| **Multi-Strategy Portfolio** | `X` **Cross-Strategy** | An all-weather composite portfolio combining multiple low-correlation, orthogonal atomic strategies to smooth the equity curve and improve risk-adjusted returns. |
 
-| Type | What this kind of strategy does |
-| --- | --- |
-| `T` Trend | Follows a sustained price move, up or down. |
-| `N` Neutral | Holds offsetting positions to reduce its dependence on the direction of the market. |
-| `A` Arbitrage | Trades price differences between related markets or instruments. |
-| `M` Market maker | Places buy and sell orders on both sides of the market and trades the spread between them. |
-| `X` Mix | Combines several of these approaches. |
+<Note>
+`A` (**Arbitrage & Relative Value**) strategies are statistical arbitrage and relative-value models—**not risk-free or principal-protected**. They remain exposed to drawdowns, structural basis dislocations, and changes in market rules.
+</Note>
 
-## Number
+## Whale Signals Prefix (`W`)
 
-The number tells strategies of the same kind apart. It is not a rank, a score, or a version. Numbers have three digits and start at 101.
+- Any atomic strategy whose core driving signal or risk-control module integrates Owly's proprietary **Whale Signals** engine (tracking large market participants across Hyperliquid Whales, Wall Street Whales, and Onchain Whales) carries the **`W`** prefix in front of its line letter—such as `WT101`, `WT102`, `WN201`, and `WN301`.
+- This cleanly separates whale-powered variants from standard baseline variants without whale signals (such as `T101`, `N201`, and `N301`).
+- **`X` (Cross-Strategy) does not take a `W` prefix**: a composite strategy is already a multi-engine container, so it is numbered directly as `X301` to keep codes concise.
+- **At most one prefix letter**: strategy codes never append leverage multipliers, risk tiers, or version letters.
 
-## Asset
+## Three-Digit Numbering Rules
 
-The asset suffix is optional. A name without a suffix means that the strategy trades its default asset. For `WT101`, that is BTC.
+The three-digit number encodes asset coverage breadth and peer identity. **Numbers never indicate expected returns, strategy quality, ranking, or launch order.**
 
-The same strategy on another asset has the asset after a hyphen. For example, `WT101` on NVDA would be written `WT101-NVDA`.
+### Hundreds Digit: Coverage Breadth (`1` / `2` / `3`)
 
-NVDA is an asset of a HIP-3 market. HIP-3 markets run on separate DEXs within Hyperliquid; the suffix gives only the asset, without the DEX.
+| Range | Tier | Asset Coverage |
+| --- | --- | --- |
+| `1xx` (`101–199`) | **Focused** | A single major asset, or a curated narrow pool of `≤ 10` assets. |
+| `2xx` (`201–299`) | **Single-Market Broad** | More than `10` assets (`> 10`) within a single asset class (for example, a broad crypto-only pool or a broad traditional-finance / equities & commodities pool). |
+| `3xx` (`301–399`) | **Cross-Market** | Spans crypto assets alongside traditional markets such as equities and commodities across multiple venues. |
+
+### Last Two Digits: Peer Sequence (`01–99`)
+
+- Used solely to distinguish different target assets or independent models within the same product line and coverage breadth tier.
+- Numbers are **strictly peer-level** and do not imply newer replacements or higher tiers.
+- **Examples**: Within single-asset whale trend strategies, BTC is **`WT101`** and ETH is **`WT102`**. Within focused arbitrage, cross-asset premium/discount arbitrage is **`A101`** and index funding-rate carry is **`A102`**.
 
 ## Examples
 
 <Note>
-Except for `WT101`, the names on this page only illustrate the format. They are not existing strategies.
+Except for currently live strategies (such as `WT101`), the codes below illustrate the naming convention and do not represent a product launch commitment or performance guarantee.
 </Note>
 
-| Name | Meaning |
-| --- | --- |
-| `WT101` | Trend strategy, number 101, using whale signals, on its default asset BTC |
-| `WT101-NVDA` | The same strategy on NVDA; the DEX is not stated |
-| `T102` | Trend strategy, number 102, on its default asset |
-| `N101-ETH` | Neutral strategy, number 101, on ETH |
-| `X101` | Mix strategy, number 101, on its default asset |
+| Code | Line & Breadth | Example Description |
+| --- | --- | --- |
+| `WT101` | Focused · Trend + Whale Signals | BTC whale trend |
+| `WT102` | Focused · Trend + Whale Signals | ETH whale trend |
+| `S101` | Focused · Scalping | Order-book micro scalping |
+| `WN201` | Single-Market Broad · Neutral + Whale Signals | Crypto cross-sectional neutral (non-whale baseline: `N201`) |
+| `WN301` | Cross-Market · Neutral + Whale Signals | Cross-market all-weather neutral (non-whale baseline: `N301`) |
+| `A101` | Focused · Arbitrage & Relative Value | Cross-asset premium/discount arbitrage |
+| `A102` | Focused · Arbitrage & Relative Value | Index funding-rate carry |
+| `A201` | Single-Market Broad · Arbitrage & Relative Value | TradFi off-hours pricing reversion |
+| `M101` | Focused · Market Making | Outer-book liquidity market making |
+| `X301` | Cross-Market · Cross-Strategy | Cross-market multi-strategy all-weather portfolio |
 
-A strategy name describes the kind of strategy and says nothing about its results or risk; see [Risk Management](/advantages/risk-management).
+## Attributes Kept Outside the Code
+
+Dynamic operational attributes live on the strategy detail page rather than inside the code:
+
+- **Trading universe & summary**: Displayed in the strategy subtitle and filter tags (such as `BTC`, `ETH`, `Crypto`, `TradFi`, and `Cross-Market`).
+- **Capital capacity & recommended minimum**: Because on-chain liquidity shifts over time, capacity and minimum thresholds are not baked into the code; refer to the live capacity bar and minimum-size guidance on the strategy page.
+- **Risk exposure / leverage tiers** (such as `0.3×`, `0.6×`, `1.0×`): Selected as execution configuration presets rather than consuming new strategy codes.
+
+## Versioning and Retirement
+
+- **Routine improvements**: Regular engine refinements and risk-control fixes keep the same code and are documented in update notes.
+- **Generational upgrades**: When a major algorithm overhaul directly replaces an earlier implementation, it keeps the original code (labeled with a generation tag such as `Gen 2`) to preserve historical track-record continuity.
+- **Permanent retirement**: When a strategy is discontinued, its code is marked **`Retired`** and permanently archived. Codes are never reused, ensuring historical records remain auditable.
+
+A strategy code describes the strategy's return engine, signal source, and coverage breadth; it says nothing about future results or risk level. See [Risk Management](/advantages/risk-management).
