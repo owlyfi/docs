@@ -1,0 +1,35 @@
+---
+title: "Hyperliquid whales and position maps"
+description: "Net position, changes, Whale L/S Bias and Signal Quality"
+icon: "chart-line"
+---
+
+## Whose positions?
+
+The [asset chart](https://app.owly.fi/signals/hyperliquid/btc) shows positions in the selected market for a sample of Hyperliquid accounts with high account values (“whales”). The sample can change and does not cover the whole market. Positive net means net long, negative means net short. Large positions can offset to zero. Read coins, underlying units and USD notional separately. A price rise alone can raise USD value. Adjusted net exposure indicates direction and cannot reconstruct gross holdings.
+
+## Level and change
+
+Hold the sample and units fixed. With longs of 60 and shorts of 100 the net is −40. Adding 30 longs or closing 30 shorts gives −10. Both changes are +30 and both leave a net short. A −30 change in shorts contributes +30 to net. Likewise +80 to +20 is still net long, down 60. Closing longs or adding shorts could explain the drop. Totals alone cannot identify individual trades.
+
+A net position is a snapshot, not trading volume. Check the last completed interval. Changes to the sample can move the total without any trade by continuing members. A point above an average or a band, or a high standardized reading, describes relative position and does not predict a reversal.
+
+## Bias and quality
+
+A positive Whale L/S Bias means whales lean long. A negative value means they lean short. The farther from zero, the stronger the tilt. A move from +10% to +15% adds 5 percentage points.
+
+Use Signal Quality (out of 100) to compare signals across assets on the same map. A higher score means the underlying strategy performed better historically after adjusting for volatility. The score has no direction. For example, a score of 85 and a bias of −20% mean a high historical rating and a current short tilt. Neither predicts returns or win rates. Even with identical net positions and scores, check the bias and date.
+
+A missing score or bias is unknown. Do not treat a blank as zero or neutral. A valid zero bias is neutral. A score of zero still says nothing about direction. If loading fails, retry and check the observation time.
+
+## Timing
+
+Read 1H, 4H or 1D per point. Zoom changes the visible range. Hours follow browser time, daily bars here use UTC. Compare the previous bar separately from its 3-period EMA. Offset contributions can be negative or exceed 100%. Near-zero bases or missing observations can leave a ratio blank. A 30-bar SMA spans 30 days only on daily charts. Minute refresh checks can retain older positions as prices change.
+
+## Reading the maps
+
+[Crypto](https://app.owly.fi/signals/hyperliquid/portfolio) and [stocks](https://app.owly.fi/signals/hyperliquid/portfolio-stock) rank assets by absolute net notional while retaining direction. A large short can lead. Compare ranks about 24 hours apart in the indicated time zone. An unchanged asset can move up when others shrink. Check the snapshot time after errors. Sorting by quality or bias changes the comparison. Distinguish current bars from adjustable averages (initially 7, 10 and 15 days).
+
+Rank alone cannot establish inflows. On [trade.xyz](https://docs.trade.xyz/perpetuals/mechanics/oracle-price/) a perpetual can move while the underlying stock market is closed and gap on reopening. Check the contract and price source. Regular and Beta assets may appear. Beta means trial, independent of market hours, freshness and access. Lab may offer only an individual chart. Coming soon cannot be opened.
+
+[Reading signals](/guide/signals) · [Wall Street and Onchain](/guide/flows) · [Trading Terminal](/guide/trading-terminal)

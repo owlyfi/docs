@@ -10,7 +10,7 @@ Owly conecta cuentas comerciales a través de firmas de billetera y claves comer
 
 | Role | Comportamiento actual |
 | --- | --- |
-| **Owly iniciar sesión en la billetera** | Inicia sesión y administra cuentas; también puede ser el propietario comercial |
+| **Owly iniciar sesión en la billetera** | Inicia sesión para gestionar cuentas. Si se ofrece, el acceso por correo o Google permite crear una cartera integrada. Comprueba por separado la dirección de trading antes de ingresar fondos. |
 | **Propietario comercial/billetera maestra** | Mantiene o controla la cuenta financiada y firma las autorizaciones y retiros requeridos por el propietario |
 | **Copy trading API Monedero** | Generado y almacenado por Owly durante la configuración; utilizado para firmar acciones estratégicas autorizadas |
 | **Terminal comercial API Billetera** | Almacenado persistentemente en el navegador de este dispositivo mediante la interfaz comercial actual |
@@ -32,8 +32,14 @@ Una clave comercial API filtrada puede permitir transacciones maliciosas y pérd
 
 - Nunca envíe una frase inicial, una clave privada de billetera propia o una clave API comercial al Asistente, al soporte o al chat.
 - Utilice un dispositivo confiable para la autorización comercial. Borrar el almacenamiento del navegador puede eliminar las credenciales comerciales almacenadas localmente y la recuperación de operaciones pendientes; no revoca una autorización Hyperliquid.
-- Detenga el bot afectado e inspeccione las posiciones y órdenes restantes. Para revocar una billetera API, use la billetera maestra propietaria en la página](https://app.hyperliquid.xyz/API) de API de [Hyperliquid.
+- Detenga el bot afectado e inspeccione las posiciones y órdenes restantes. Para revocar una billetera API, use la billetera maestra propietaria en la [página de API de Hyperliquid](https://app.hyperliquid.xyz/API).
 - Actualice la autorización Owly correspondiente antes de reiniciar. LeverAcc utiliza su flujo de actualización de billetera de ejecución dedicado.
-- Al eliminar un administrador de fondos Owly se elimina el acceso a la administración; no detiene automáticamente la ejecución de bots ni revoca las autorizaciones de protocolo.
+- Eliminar a un gestor de Owly revoca su acceso. Los bots no se detienen automáticamente y las autorizaciones del protocolo siguen vigentes.
 
 Para conocer los puntos de entrada de fondos y las firmas de los propietarios, lea [Gestión de activos](/es/guide/asset-management). Para conocer el alcance de la delegación, lea [Para propietarios de activos](/es/guide/owner-guide).
+
+## Acceso a cuentas
+
+Comprueba la cartera al acceder. Según el método, la cartera externa o integrada puede agrupar o separar las confirmaciones. Verifica activación, modo, agente y límite Builder. Cerrar sesión no detiene la estrategia. Detenerla no revoca al agente. Revocarlo puede impedir el cierre. Revisa órdenes y posiciones.
+
+[Seguridad y riesgos](/es/faq/security)

@@ -4,7 +4,7 @@ description: "按当前 Owly 界面创建、配置和管理永续网格"
 icon: "sliders"
 ---
 
-在 **机器人 → 网格交易** 打开[网格交易页面](https://app.owly.fi/trading-bots/grid)，登录后管理 Bot。
+[网格交易](https://app.owly.fi/trading-bots/grid)
 
 ## 当前支持范围
 
@@ -63,12 +63,6 @@ icon: "sliders"
 
 止盈、止损触发后，Bot 会离开正常网格维护流程并发起风险退出。执行可能延迟、被拒绝或部分成交。停止、平仓请求或风险阈值均不能保证立即成交或固定最终亏损。
 
-## 界面配置与 API 兼容字段
-
-当前表单把总投入提交为 `total_invest`，不要求填写单档 `order_size` 或独立的 `bootstrap_size`。历史配置可能仍包含这些字段，请勿把旧版单档数量示例当作当前投入金额。
-
-新网格配置使用 `account_mode: "auto"`，已有配置明确指定模式时会保留原值。编辑器没有账户模式选择器；这与添加账户时可能要求开启统一账户模式是不同步骤。
-
-请求保留 `trailing_up_limit`、`trailing_down_limit` 的兼容能力，也可以读取历史移动网格值。但当前界面的两个移动网格控件均被禁用，新建表单默认保持 `0`。后端接受或保留某个字段，不等于用户可以在编辑器中开启它。`rebalance_tolerance_bps` 等后端参数同样不是当前可编辑的表单控件。
+当前不支持移动区间。启动前核对固定范围、总投入和底仓。
 
 账户准备见[账户类型](/zh/guide/account-types)，交易成本见[费用](/zh/faq/fees)。

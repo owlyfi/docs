@@ -41,6 +41,15 @@
             ]
           },
           {
+            "group": "Signals",
+            "icon": "chart-line",
+            "pages": [
+              "guide/signals",
+              "guide/whales",
+              "guide/flows"
+            ]
+          },
+          {
             "group": "User Guide",
             "icon": "map",
             "pages": [
@@ -54,7 +63,8 @@
               "guide/grid-bot",
               "guide/dashboard",
               "guide/owner-guide",
-              "guide/referral"
+              "guide/referral",
+              "guide/membership"
             ]
           },
           {
@@ -134,6 +144,15 @@
             ]
           },
           {
+            "group": "シグナル",
+            "icon": "chart-line",
+            "pages": [
+              "ja/guide/signals",
+              "ja/guide/whales",
+              "ja/guide/flows"
+            ]
+          },
+          {
             "group": "ユーザーガイド",
             "icon": "map",
             "pages": [
@@ -147,7 +166,8 @@
               "ja/guide/grid-bot",
               "ja/guide/dashboard",
               "ja/guide/owner-guide",
-              "ja/guide/referral"
+              "ja/guide/referral",
+              "ja/guide/membership"
             ]
           },
           {
@@ -219,6 +239,15 @@
             ]
           },
           {
+            "group": "시그널",
+            "icon": "chart-line",
+            "pages": [
+              "ko/guide/signals",
+              "ko/guide/whales",
+              "ko/guide/flows"
+            ]
+          },
+          {
             "group": "사용자 가이드",
             "icon": "map",
             "pages": [
@@ -232,7 +261,8 @@
               "ko/guide/grid-bot",
               "ko/guide/dashboard",
               "ko/guide/owner-guide",
-              "ko/guide/referral"
+              "ko/guide/referral",
+              "ko/guide/membership"
             ]
           },
           {
@@ -304,6 +334,15 @@
             ]
           },
           {
+            "group": "Señales",
+            "icon": "chart-line",
+            "pages": [
+              "es/guide/signals",
+              "es/guide/whales",
+              "es/guide/flows"
+            ]
+          },
+          {
             "group": "Guía de usuario",
             "icon": "map",
             "pages": [
@@ -317,7 +356,8 @@
               "es/guide/grid-bot",
               "es/guide/dashboard",
               "es/guide/owner-guide",
-              "es/guide/referral"
+              "es/guide/referral",
+              "es/guide/membership"
             ]
           },
           {
@@ -389,6 +429,15 @@
             ]
           },
           {
+            "group": "Сигналы",
+            "icon": "chart-line",
+            "pages": [
+              "ru/guide/signals",
+              "ru/guide/whales",
+              "ru/guide/flows"
+            ]
+          },
+          {
             "group": "Руководство пользователя",
             "icon": "map",
             "pages": [
@@ -402,7 +451,8 @@
               "ru/guide/grid-bot",
               "ru/guide/dashboard",
               "ru/guide/owner-guide",
-              "ru/guide/referral"
+              "ru/guide/referral",
+              "ru/guide/membership"
             ]
           },
           {
@@ -474,6 +524,15 @@
             ]
           },
           {
+            "group": "訊號",
+            "icon": "chart-line",
+            "pages": [
+              "zh-hant/guide/signals",
+              "zh-hant/guide/whales",
+              "zh-hant/guide/flows"
+            ]
+          },
+          {
             "group": "操作指南",
             "icon": "map",
             "pages": [
@@ -487,7 +546,8 @@
               "zh-hant/guide/grid-bot",
               "zh-hant/guide/dashboard",
               "zh-hant/guide/owner-guide",
-              "zh-hant/guide/referral"
+              "zh-hant/guide/referral",
+              "zh-hant/guide/membership"
             ]
           },
           {
@@ -559,6 +619,15 @@
             ]
           },
           {
+            "group": "信号",
+            "icon": "chart-line",
+            "pages": [
+              "zh/guide/signals",
+              "zh/guide/whales",
+              "zh/guide/flows"
+            ]
+          },
+          {
             "group": "操作指南",
             "icon": "map",
             "pages": [
@@ -572,7 +641,8 @@
               "zh/guide/grid-bot",
               "zh/guide/dashboard",
               "zh/guide/owner-guide",
-              "zh/guide/referral"
+              "zh/guide/referral",
+              "zh/guide/membership"
             ]
           },
           {

@@ -10,24 +10,33 @@ Verifique la **dirección de cuenta**, **red** y **activo** antes de transferir 
 
 | Cuenta o punto de entrada | Flujo de financiación actual |
 | --- | --- |
-| **Terminal comercial** | **Deposit** y **Withdraw** operan en la propia cuenta Hyperliquid de la billetera iniciada |
-| **API Configuración de billetera** | Una billetera comercial inactiva puede usar el flujo de depósito incorporado para activar su cuenta Hyperliquid antes de la autorización |
-| **API Cuenta de billetera en Cuentas** | Los controles de financiación lo dirigen a Hyperliquid; conecte la billetera comercial real |
-| **Hyperliquid Subcuenta en Cuentas** | Siga el flujo de financiación/transferencia Hyperliquid utilizando su billetera principal |
-| **Préstamos en cadena (Alfa)** | **Depositar**, **Pagar**, **Retirar**, **Préstamo** y **Transferencia de fondos** abren el interfaz LeverAcc integrada |
-| **Legacy Owly cuenta administrada** | Se retiran nuevos depósitos y transferencias internas generales; utilizar el retiro admitido para su propietario |
+| Terminal de trading | Deposita y retira fondos en la cuenta de Hyperliquid de la cartera con la que iniciaste sesión. |
+| [Cuentas](https://app.owly.fi/accounts) · Cuenta principal | Deposita o retira USDC, o transfiérelos a una subcuenta habilitada. Firma con la cartera principal. |
+| Cuentas · Subcuenta (cartera de agente) | Elige Depositar o Transferir según las opciones disponibles. Para devolver fondos a la cuenta principal, firma con la cartera de trading de la subcuenta. Nunca deposites en la cartera API. |
+| Cuentas · Subcuenta de Hyperliquid | Las transferencias entre la cuenta principal y la subcuenta nativa se firman con la cartera principal en ambos sentidos. |
+| Alta de una subcuenta con cartera de agente | Si la dirección de trading está inactiva, deposita en ella durante el alta para activarla antes de autorizar. |
+| Préstamos en cadena (alfa) | Usa la interfaz integrada de LeverAcc para depósitos, reembolsos del préstamo, retiros, préstamos y transferencias. |
+| Antigua cuenta en custodia de Owly | Ya no admite nuevos depósitos ni transferencias internas ordinarias. Usa el método de retiro disponible para devolver los fondos al propietario. |
 
-La terminal comercial no cambia a una cuenta de copia comercial arbitraria. Si la cuenta a la que desea financiar tiene una dirección diferente a la de su inicio de sesión, utilice el flujo admitido de esa cuenta. Consulte [Tipo de cuenta](/es/guide/account-types).
+## Transferir USDC entre cuentas
+
+Si la cuenta principal está inactiva, al elegir **Transferir** aparecerá un aviso de activación. Confirma para abrir **Depositar** en la cuenta principal. Haz el depósito para activarla. La activación no envía fondos a la subcuenta. Una vez acreditado el depósito y confirmada la activación, vuelve a Cuentas e inicia la transferencia por separado.
+
+Verifica las direcciones de origen y destino, el sentido, el importe disponible y las comisiones. No se puede transferir entre direcciones idénticas. Si dudas del resultado, consulta el registro original y ambos saldos antes de volver a enviar la operación.
+
+[Tipos de cuenta](/es/guide/account-types)
 
 ## Depósito a través de la terminal comercial
 
 1. Abra **Trade → Deposit** y verifique la billetera propietaria conectada.
-2. Seleccione **USDC** o **USDT** en **Arbitrum Una red principal**. La transferencia a Hyperliquid utiliza USDC. USDT primero debe cambiarse a USDC mediante el paso de preparación ofrecido.
+2. Seleccione **USDC** o **USDT** en la red principal **Arbitrum One**. La transferencia a Hyperliquid utiliza USDC. USDT primero debe cambiarse a USDC mediante el paso de preparación ofrecido.
 3. Prepare el saldo de la billetera fuente que se muestra en el formulario. Si ETH es insuficiente, se puede ofrecer un intercambio de USDC a ETH cuando el proveedor sin gas esté configurado y haya una cotización compatible disponible.
 4. Revise cada cotización, asignación de tokens, tarifa de red, tarifa CCTP y monto estimado recibido. Una nueva dirección Hyperliquid también requiere la tarifa de activación **1 USDC** que se muestra. El monto del depósito debe exceder las tarifas aplicables; el umbral de preparación de la billetera de origen no es un depósito mínimo universal.
 5. Firme usted mismo cada paso solicitado. Espere la confirmación del destino y un saldo Hyperliquid acreditado antes de operar.
 
-El mismo flujo de depósito integrado puede aparecer durante la configuración de la billetera API para una billetera comercial inactiva, incluso cuando esa billetera comercial difiere de su inicio de sesión Owly.
+[Inicio rápido](/es/guide/quick-start)
+
+Comprueba el neto tras la comisión de puente incluida. Reserva gas aparte. Verifica si el 1 USDC de primera activación se cobra ahora o después. No restes dos veces un coste incluido. Tras confirmar, distingue envío, abono efectivo y activación. Si queda pendiente, reanuda con la misma cartera sin reenviar.
 
 <Note>
 Los swaps gastan sus propios activos: USDT-to-USDC usa USDT, mientras que la preparación de ETH usa USDC. “Sin gas” no significa una subvención de gas gratis. Los límites de gasto cotizados y los límites de aprobación de tokens están separados; una cotización puede solicitar una asignación simbólica ilimitada incluso cuando el gasto en swaps tiene un límite.

@@ -10,14 +10,21 @@ Check the **account address**, **network**, and **asset** before moving funds. A
 
 | Account or entry point | Current funding flow |
 | --- | --- |
-| **Trade terminal** | **Deposit** and **Withdraw** operate on the logged-in wallet's own Hyperliquid account |
-| **API Wallet setup** | An inactive trading wallet can use the embedded deposit flow to activate its Hyperliquid account before authorization |
-| **API Wallet account in Accounts** | Funding controls direct you to Hyperliquid; connect the actual trading wallet |
-| **Hyperliquid Sub-account in Accounts** | Follow the Hyperliquid funding/transfer flow using its master wallet |
-| **On-chain Lending (Alpha)** | **Deposit**, **Repay**, **Withdraw**, **Borrow**, and **Fund transfer** open the embedded LeverAcc interface |
-| **Legacy Owly managed account** | New deposits and general internal transfers are retired; use the supported withdrawal back to its owner |
+| Trade terminal | **Deposit** and **Withdraw** operate on the logged-in wallet's own Hyperliquid account |
+| [Accounts](https://app.owly.fi/accounts) · Main account | Deposit, withdraw or transfer USDC to an eligible sub-account. Sign with your main wallet. |
+| Accounts · Sub-Account (Agent Wallet) | Use Deposit or Transfer when available. To transfer back to the main account, sign with the sub-account’s trading wallet. Never send funds to the API Wallet. |
+| Accounts · Hyperliquid Sub-Account | Transfer between the main account and its native sub-account. The main wallet signs in either direction. |
+| Agent Wallet setup | If the trading address is inactive, deposit to that address in the setup flow to activate it before authorization. |
+| On-chain Lending (Alpha) | Use the embedded LeverAcc interface for deposits, repayments, withdrawals, borrowing and transfers. |
+| Legacy Owly managed account | New deposits and general internal transfers are retired; use the supported withdrawal back to its owner |
 
-The Trade terminal does not switch to an arbitrary copy trading account. If the account you want to fund has a different address from your login, use that account's supported flow. See [Account Type](/guide/account-types).
+## Transferring USDC between accounts
+
+If the main account is inactive, selecting **Transfer** opens an activation prompt. Confirm to open **Deposit** for the main account. Deposit there to activate it. This does not move any USDC to the sub-account. Once the deposit is credited and activation is confirmed, return to Accounts and start a separate transfer.
+
+Check the sender, recipient, direction, available amount and fees. Transfers between identical addresses are unavailable. If the result is unclear, check the original record and both balances before trying again.
+
+[Account Type](/guide/account-types)
 
 ## Deposit through the Trade terminal
 
@@ -27,7 +34,9 @@ The Trade terminal does not switch to an arbitrary copy trading account. If the 
 4. Review each quote, token allowance, network fee, CCTP fee, and estimated amount received. A new Hyperliquid address also requires the displayed **1 USDC activation fee**. The deposit amount must exceed the applicable fees; the source-wallet readiness threshold is not a universal minimum deposit.
 5. Sign each requested step yourself. Wait for destination confirmation and a credited Hyperliquid balance before trading.
 
-The same embedded deposit flow can appear during API Wallet setup for an inactive trading wallet, including when that trading wallet differs from your Owly login.
+[Quick Start](/guide/quick-start)
+
+Check the amount after the quoted bridge fee. Budget gas separately. For first activation check whether the 1 USDC fee is due now or later. Do not subtract included costs again. Confirm the prompts, then verify submission, actual credit and activation separately. If pending, resume with the same wallet instead of sending again.
 
 <Note>
 Swaps spend your own assets: USDT-to-USDC uses USDT, while ETH preparation uses USDC. “Gasless” does not mean a free gas grant. Quoted spend limits and token approval limits are separate; a quote can request an unlimited token allowance even when swap spending is capped.

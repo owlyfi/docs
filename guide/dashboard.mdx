@@ -4,7 +4,7 @@ description: "Read copy trading account value, PnL, NAV ROI, and strategy status
 icon: "chart-line"
 ---
 
-Open **Copy Trading → Portfolio** to view your copy trading accounts together. Account management is available separately under **Accounts**, and Grid strategies have their own page under **Trading Bots**.
+[Portfolio](https://app.owly.fi/portfolio) · [History](https://app.owly.fi/history) · [Accounts](https://app.owly.fi/accounts) · [Grid trading](https://app.owly.fi/trading-bots/grid)
 
 ## Portfolio Summary
 
@@ -15,10 +15,10 @@ The overview displays four summary metrics for the covered copy trading accounts
     Current account value for the covered accounts. This is not simply available USDC, and open-position value must not be added again to an equity balance that already includes it.
   </Card>
   <Card title="Total PnL" icon="trending-up">
-    Aggregated perpetual PnL for the selected period. It is distinct from a change in total account value caused by deposits or withdrawals.
+    Combined PnL across included accounts, even idle ones, excludes transfers. Spot changes can make it differ from perpetual PnL.
   </Card>
   <Card title="ROI" icon="percent">
-    Return calculated using NAV share accounting and recorded capital flows, with valuation scope determined by each account's mode.
+    Return uses changes in NAV per unit to account for external cash flows. The valuation scope depends on account mode.
   </Card>
   <Card title="Active Copy Accounts" icon="copy">
     Number of copy trading accounts currently marked active. Several accounts copying the same trader still count separately.
@@ -31,7 +31,9 @@ Balances, strategy status, history, and return calculations can load separately.
 
 Switch between **PnL** and **Account Value**. The selected series determines what the line represents; the PnL line is not an equity curve.
 
-Available periods are **1D, 7D, 30D, 60D, 90D, and All**. The 60D and 90D views are derived from available longer history. **All** uses the available account history, which is not necessarily the time since Owly registration.
+1D · 7D · 30D · 60D · 90D · All
+
+Account cards also use NAV returns for short periods. Missing data is not 0%. Standard periods use each account’s first and last available exchange records. For 60 or 90 days compare the common interval. All covers available history only.
 
 The chart's gain/loss color follows the displayed PnL state. It does not mark each section of an account-value curve as an independently profitable or losing period.
 
@@ -47,27 +49,25 @@ Each card combines the account's balance, saved copy configuration, trader infor
 | **Status** | Whether copying is active or idle; an idle strategy can still have positions |
 | **Saved settings** | The account's current copy configuration, including any configured SL/TP thresholds |
 
-The cards' short-period Return metrics can compare perpetual PnL with capital adjusted for recorded cash flows. Their calculation and capital scope differ from the overview's NAV ROI; compare the tooltip and data warnings as well as the displayed percentage.
-
 Stopping copying and closing positions are separate operations. Check the stop dialog's **close positions** option and verify the resulting account status and positions.
 
 ## Understanding Portfolio ROI
 
-The overview uses NAV share accounting to separate external capital changes from returns:
+NAV uses accounting units. At NAV 1 a deposit of 100 adds 100 units with no gain or stock purchase. Unified and portfolio margin modes include perpetuals, spot, vaults and staking. Other supported modes value perpetuals. Compare the same periods. Missing history or cash flows can make ROI unavailable.
 
 ```text
-NAV = Account value / Shares
+NAV = Account value / Accounting units
 ROI = (Ending NAV / Starting NAV - 1) × 100%
 ```
-
-Deposits and withdrawals add or remove shares using the tracked NAV. For unified and portfolio margin accounts, the valuation scope includes perpetual, spot, Vault, and staking assets. Other supported modes use perpetual account value. A portfolio can therefore combine account scopes, while its displayed PnL remains perpetual PnL.
 
 ROI is unavailable when required account history, account mode, or ledger information cannot be established, or when a relevant cash flow cannot be classified. Do not substitute a simple balance-change formula for that unavailable value.
 
 ## Portfolio SL/TP
 
-Use the portfolio strategy control to configure loss, take-profit, and drawdown-from-high thresholds for the covered copy trading accounts. Review the covered accounts, baselines, current trigger values, and check interval. Saving, disabling, and recalibrating are separate actions.
+Distinguish a position stop, a copy account exit and a portfolio trigger. Check the initial-capital percentage, drawdown from peak and check interval. Confirm whether protection is enabled after saving. Disabling and resetting the baseline have different effects. After a trigger check each strategy, remaining orders, open positions, cleanup errors and any debt. A stop cannot guarantee a loss limit.
 
 <Tip>
 Compare PnL and ROI over the same period, then check fees, funding, and the covered account scope. See [Core Concepts](/guide/concepts) and [Risk Management](/advantages/risk-management) for the calculation and control boundaries.
 </Tip>
+
+[Copy Trading](/guide/copy-trading) · [Risk Management](/advantages/risk-management)

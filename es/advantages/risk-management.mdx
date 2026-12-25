@@ -33,9 +33,11 @@ Estos son los valores iniciales del formulario estándar de configuración avanz
 | Stop Loss / Take Profit / límite de drawdown | **No configurado** | Ingrese los umbrales de protección que desea utilizar |
 | Filtro de recuperación de ROE | **Habilitado, 10%** | Filtra las posiciones de origen para la sincronización de actualización; no deja de copiar nuevos pedidos o ejecuciones posteriores |
 | Límite de relación PE | **30%** | Limita el capital de copia efectivo en relación con el valor de la cuenta de origen; Este no es un porcentaje máximo por puesto. |
-| Sincronización del apalancamiento | **Habilitado, 83 segundos** | Sigue la configuración de apalancamiento del operador de origen; este no es un límite de apalancamiento máximo fijo |
+| Sincronización del apalancamiento | Activado, 24 horas | Sigue la configuración de apalancamiento del operador de origen; este no es un límite de apalancamiento máximo fijo |
 | Sincronización de posición | **61 segundos** | Sincronización periódica cuando la copia perpetua está habilitada |
 | Saltarse los mercados de baja liquidez | **Apagado** | Cuando está habilitado, aplica umbrales de elegibilidad del mercado propiedad del sistema |
+
+La revisión de posiciones (61 segundos por defecto), el apalancamiento y la copia de órdenes son independientes. El origen puede cambiar los ajustes iniciales. Revisa los valores guardados. El intervalo no garantiza plazos de ejecución.
 
 ## Cartera SL/TP
 
@@ -67,3 +69,5 @@ Los controles de riesgos dependen de los datos y la ejecución. Las brechas del 
 <Tip>
 Comience con una asignación más pequeña, inspeccione la diferencia entre sus colocaciones y las del comerciante de origen, y ajuste solo después de comprender el comportamiento de la cuenta.
 </Tip>
+
+[Descripción general de la cartera](/es/guide/dashboard) · [Copia de operaciones](/es/guide/copy-trading)

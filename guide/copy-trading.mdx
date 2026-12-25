@@ -4,39 +4,19 @@ description: "How to find, evaluate, and copy traders"
 icon: "copy"
 ---
 
-
 Learn how to effectively use Owly's copy trading features.
 
 ## Finding Traders
 
-### Discovery Page
+Quants → Traders → [Owly Picks](https://app.owly.fi/copy-trading/explore) / [Saved](https://app.owly.fi/copy-trading/favorites)
 
-Open **Copy Trading → Explore**. Discovery uses a **Multi-Dimensional Ranking System** to help you find "Smart Money" based on comprehensive performance metrics, not just ROI.
+Example with 1,000 USDC planned. Filter by historical 90-day drawdown, sort, save a trader, then open the profile. Compare 7/30/90/180-day radar windows separately. Copy difficulty and suggested capital help estimate feasibility. No Sharpe or drawdown cutoff ensures safety. Check live exposure alongside past closes, rank and research. Missing data leaves risk unknown.
 
-<CardGroup cols={2}>
-  <Card title="Smart Ranking" icon="trophy">
-    Algorithmically weighted scores balancing profit, risk, and stability.
-  </Card>
-  <Card title="Performance Filters" icon="filter">
-    Filter by ROI, win rate, and time period.
-  </Card>
-  <Card title="Risk Metrics" icon="chart-line">
-    View drawdown, leverage usage, and volatility.
-  </Card>
-  <Card title="Trading Style" icon="sliders">
-    Find traders matching your preferred strategy.
-  </Card>
-</CardGroup>
+### Simulation
 
-### Key Metrics to Consider
+[Simulation](https://app.owly.fi/portfolio/simulation)
 
-| Metric | What to Look For |
-|--------|------------------|
-| **Ranking Score** | Higher score indicates better overall balance |
-| **Sharpe Ratio** | > 2 indicates excellent risk-adjusted returns |
-| **Max Drawdown** | Lower is generally safer (< 20%) |
-| **Win Rate** | > 50% combined with good risk/reward |
-| **Trade Frequency** | Matches your preferred activity level |
+Start a simulation from the trader view and verify its start time and result here. Simulated gains cannot be withdrawn. Stopping preserves the result at that point and leaves real positions untouched. If the result fails to load, check status. Real copying requires separate account selection and confirmation.
 
 ## Starting Copy Trading
 
@@ -88,10 +68,7 @@ For example, assume the trader's total capital is **100,000 USDC** and your capi
 
 ### Viewing Status
 
-Open **Copy Trading → Portfolio** to see:
-- Active copy trading relationships
-- Current copy status and available positions
-- Performance for the selected period
+[Portfolio](https://app.owly.fi/portfolio)
 
 ### Stopping Copy Trading
 
@@ -114,10 +91,14 @@ Open **Copy Trading → Portfolio** to see:
   The stop dialog defaults to also closing positions. Clear that option to stop automation while retaining positions. Inspect remaining positions, orders, and bot cleanup status after the request; a successful submission does not guarantee every close has filled. Stopping a LeverAcc strategy does not repay its debt.
 </Note>
 
+Even at 1×, check the capital cap relative to source equity, venue and asset filters, ROE for existing positions, pending limits, TWAP and sync settings. Skipping an old position can still allow new fills. Spot sales use free balance rounded down to allowed precision. Reserved funds and rounding may leave a residual.
+
 ## Advanced settings and account limits
 
 Copy settings also include spot/perpetual selection, venue filters, periodic position synchronization, TWAP copying, quote-coin synchronization, and small-position filtering. Their effect depends on enabled markets and available collateral. The ROE filter controls whether an existing source position is synchronized; it is not a stop-loss.
 
 For **LeverAcc**, copying pending orders is disabled. Project binding and execution authorization must remain valid. Adding or funding an account does not start copying automatically.
 
-Use **History** to inspect past bot operations. Review saved settings and actual fills after starting or changing a strategy. See [Risk Management](/advantages/risk-management) and [Portfolio & Navigation](/guide/dashboard).
+Use **History** to inspect past bot operations. Review saved settings and actual fills after starting or changing a strategy. See [Risk Management](/advantages/risk-management) and [Portfolio Overview](/guide/dashboard).
+
+[History](https://app.owly.fi/history) · [Strategy Names](/guide/strategy-names) · [Trading Terminal](/guide/trading-terminal)

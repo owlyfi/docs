@@ -4,7 +4,7 @@ description: "Cree, financie y administre una red perpetua utilizando la interfa
 icon: "sliders"
 ---
 
-Abra **Trading Bots → Grid Trading** en [Grid Trading](https://app.owly.fi/trading-bots/grid). Inicie sesión antes de administrar bots.
+[Trading en cuadrícula](https://app.owly.fi/trading-bots/grid)
 
 ## Soporte actual
 
@@ -63,12 +63,6 @@ Aumentar el número de redes divide la inversión entre más pedidos. Un mayor n
 
 Los activadores de toma de ganancias y limitación de pérdidas abandonan el mantenimiento normal de la red e inician la salida del riesgo. La ejecución puede retrasarse, rechazarse o completarse parcialmente. Una solicitud de parada, cierre o umbral de riesgo no garantiza un cumplimiento inmediato o una pérdida final fija.
 
-## Configuración de la interfaz de usuario y compatibilidad con API
-
-El formulario actual envía la inversión total como `total_invest`. No solicita un `order_size` por pedido o un `bootstrap_size` por separado; Es posible que las configuraciones más antiguas aún contengan esos campos. No trate un ejemplo antiguo por pedido como la inversión actual.
-
-Las nuevas configuraciones de red utilizan `account_mode: "auto"` a menos que una configuración existente ya especifique un modo. El editor no ofrece un selector de modo de cuenta, por lo que es independiente de cualquier configuración de cuenta unificada requerida al agregar la cuenta.
-
-La carga útil conserva la compatibilidad con `trailing_up_limit` y `trailing_down_limit`, y puede leer valores finales históricos. Ambos controles finales están actualmente deshabilitados en la interfaz de usuario; Los valores del formulario recién creados los dejamos en `0`. Que el backend acepte o retenga un campo no significa que los usuarios puedan habilitarlo en el editor. Del mismo modo, los parámetros de backend como `rebalance_tolerance_bps` no son controles de formulario editables actualmente.
+El seguimiento del rango no está disponible. Revisa el rango fijo, la inversión total y la posición inicial antes de iniciar.
 
 Consulte [Tipo de cuenta](/es/guide/account-types) para configurar la cuenta y [Tarifas](/es/faq/fees) para conocer los costos comerciales.

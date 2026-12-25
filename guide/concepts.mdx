@@ -12,9 +12,11 @@ A Hyperliquid **API Wallet** is an authorized signing agent, not a new funded ma
 - **Hyperliquid Sub-account**: connects a native sub-account. You can select an existing sub-account or create one in the supported onboarding flow when the master wallet meets Hyperliquid's requirements.
 - **On-chain Lending (Alpha)**: connects a LeverAcc account, which uses collateral-backed USDC borrowing. Linking the account does not start trading; it can subsequently be configured for copy trading. The current Grid account selector excludes this type.
 
-Your Owly main account handles login and management. A trading account holds or accesses the capital used by its strategy. These roles may use the same address or different addresses; adding an independent address does not automatically move funds from your login wallet.
+When adding a new Agent Wallet sub-account, use a trading address different from both your Owly main address and your current login address. This applies even if you select a wallet you already own. If the addresses conflict, switch wallets and reconnect. For a native Hyperliquid sub-account, its master wallet authorizes both creation and import.
 
-Owly generates and stores the API Wallet signing agents used for the first two account types. Authorization comes from the trading wallet or the native sub-account's master wallet. All three account types share a limit of **10 active trading accounts per Owly main account**. Hyperliquid's own native sub-account eligibility and quotas are separate.
+API trading agents are authorized by the owner. Check active account slots separately.
+
+All three types count toward one active trading account limit. Defaults are 1 for standard and 10 for [Prime](/guide/membership). At 1/1 or 10/10 there is no slot left. Check your own allowance for exceptions. Existing accounts may remain while additions are blocked. Check positions before removing anything.
 
 Read [Account Type](/guide/account-types) for prerequisites and security boundaries, or follow [Quick Start](/guide/quick-start).
 
@@ -26,16 +28,16 @@ Compare metrics over the same time window and account scope. A value shown for p
 
 Deposits and withdrawals are capital movements, not trading profit. A simple change in account value divided by its initial balance can therefore misstate performance.
 
-The copy trading **portfolio overview** uses NAV share accounting. External capital flows add or remove shares, and account value per share determines NAV:
+NAV uses accounting units. At NAV 1 a deposit of 100 adds 100 units with no gain or stock purchase. Unified and portfolio margin modes include perpetuals, spot, vaults and staking. Other supported modes value perpetuals. Compare the same periods. Missing history or cash flows can make ROI unavailable.
 
 ```text
-NAV = Account value / Shares
+NAV = Account value / Accounting units
 ROI = (Ending NAV / Starting NAV - 1) × 100%
 ```
 
-For unified and portfolio margin accounts, this calculation uses Combined account valuation, including perpetual, spot, Vault, and staking value. Other supported account modes use perpetual account valuation. Portfolio ROI can consequently have a different scope from the perpetual PnL displayed alongside it.
+Combined PnL across included accounts, even idle ones, excludes transfers. Spot changes can make it differ from perpetual PnL.
 
-Other surfaces, including trader statistics and performance reports, can use different periods and return calculations. For example, backend performance reports adjust capital for the timing of cash flows using Modified Dietz. Read the metric tooltip and selected scope instead of assuming that every ROI label uses one formula. Missing account history, ledger data, or unsupported cash flows can make a return unavailable.
+[Portfolio Overview](/guide/dashboard)
 
 ### Sharpe Ratio
 
@@ -70,3 +72,16 @@ Individual copy strategies can have stop loss, take profit, and drawdown-from-hi
 Portfolio SL/TP tracks configured initial-capital and profit baselines, with separate loss, take-profit, and drawdown thresholds. Review the covered accounts, check interval, and trigger values when saving or recalibrating it. It is broader than a stop order on one position.
 
 These controls can initiate protective closing when their conditions are detected. Polling intervals, data availability, liquidity, and execution affect the final result; a configured threshold does not guarantee an exact exit price or preserve principal. See [Risk Management](/advantages/risk-management).
+
+## Ask Owly
+
+Specify the page, account or trader, market and period. Check sources and timestamps. Ask what is missing before interpreting a gap. The assistant is read-only. It cannot sign, change settings or confirm execution on your behalf. Verify fills in the account. Never share keys or recovery phrases.
+
+## Find a topic
+
+- [Whale net exposure, Bias and SMA](/guide/whales)
+- [Open interest (OI) and balances](/guide/flows)
+- [Explore and copy difficulty](/guide/copy-trading)
+- [Market data and replay](/guide/trading-terminal)
+
+[Reading signals](/guide/signals) · [Prime membership, payment and expiry](/guide/membership) · [Strategy Names](/guide/strategy-names)

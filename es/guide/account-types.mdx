@@ -16,23 +16,23 @@ Una billetera API comprometida puede usarse para operar sin tu permiso y provoca
 
 ## Diferencia entre la cuenta de Owly y las cuentas de trading
 
-Owly utiliza «subcuenta» como nombre general para las cuentas de trading que gestionas. La pantalla de alta ofrece tres tipos. **Billetera API** usa una cuenta principal de Hyperliquid. **Subcuenta de Hyperliquid** importa una subcuenta nativa existente o permite crear una si la cuenta principal cumple los requisitos. **Préstamos en cadena (alfa)** crea o conecta una cuenta de LeverAcc mediante la interfaz integrada.
+Owly agrupa las cuentas de trading bajo el nombre de «subcuentas». En **Subcuenta (cartera de agente)**, la cartera API (o cartera de agente) firma operaciones por delegación de una cartera de trading independiente. En **Subcuenta de Hyperliquid** puedes importar una subcuenta nativa o crearla si cumples los requisitos. **Préstamos en cadena** (alfa) permite crear una cuenta de LeverAcc o vincular una existente.
 
 - **Cuenta principal de Owly**. Es la billetera que usas para iniciar sesión y gestionar cuentas.
 - **Cuenta de trading**. Contiene tus fondos y posiciones de trading en Hyperliquid.
 - **Billetera API**. Es el agente autorizado para firmar por la cuenta de trading. Los fondos permanecen en la cuenta de trading.
 
-**Tu cuenta principal de Owly y tu cuenta de trading pueden usar la misma dirección.** También puedes iniciar sesión con una dirección y añadir otra como cuenta de trading. Si usas direcciones distintas, comprueba por separado las que se usan para iniciar sesión, depositar fondos y firmar. Para usar la misma dirección basta con tu billetera existente.
+Al añadir una subcuenta con cartera de agente, elige una dirección de trading distinta tanto de la dirección principal de Owly como de la de inicio de sesión actual. Esta regla también se aplica si eliges una cartera que ya tienes. Si hay un conflicto, cambia de cartera y vuelve a conectarte. Para crear o importar una subcuenta nativa de Hyperliquid se necesita la autorización de su cartera principal.
 
-**Los tres tipos comparten un límite de 10 cuentas de trading activas por cuenta principal de Owly.** Por ejemplo, 9 cuentas de tipo billetera API o subcuenta de Hyperliquid, más 1 cuenta activa de préstamos en cadena, alcanzan el límite. El cupo y los requisitos de las subcuentas nativas de Hyperliquid se aplican por separado.
+Los tres tipos comparten un cupo de cuentas de trading activas. Por defecto es 1 en el plan normal y 10 en [Prime](/es/guide/membership). Con 1/1 o 10/10 no quedan plazas. Comprueba tu cupo individual. Conservar cuentas no implica poder añadir otras. Revisa posiciones antes de eliminarlas.
 
 ## Compara las tres opciones
 
 | Tipo | Cuándo usarlo | Qué necesitas | Qué debes tener en cuenta |
 |:--|:--|:--|:--|
-| **Billetera API** | Quieres operar con una cuenta principal de Hyperliquid que tú controlas. Es la opción adecuada para la mayoría de los nuevos usuarios | La billetera de trading, conectada a Owly para firmar las autorizaciones | Cada cuenta de trading usa una dirección principal de Hyperliquid distinta. Una de ellas puede coincidir con la que usas para iniciar sesión en Owly |
+| **Subcuenta (cartera de agente)** | Quieres operar con una cuenta principal de Hyperliquid que tú controlas. Es la opción adecuada para la mayoría de los nuevos usuarios | Una cartera EVM independiente para custodiar fondos y firmar autorizaciones | Usa una dirección de trading diferente para cada subcuenta. Nunca deposites en la cartera API. |
 | **Subcuenta de Hyperliquid** | Quieres gestionar una subcuenta nativa de Hyperliquid desde su cuenta principal | La billetera principal y una subcuenta existente, o cumplir los requisitos para crearla. Owly genera la billetera API dedicada | Para crear subcuentas nuevas se aplican los requisitos y cupos de Hyperliquid |
-| **Préstamos en cadena (alfa)** | Quieres aportar garantías para pedir USDC prestado en LeverAcc y operar | Una billetera de financiación con el USDC y los activos para gas que pide la configuración, o una cuenta de trading existente de LeverAcc | La creación, la vinculación, el préstamo y el inicio de una estrategia son acciones independientes |
+| **Préstamos en cadena (Alpha)** | Quieres aportar garantías para pedir USDC prestado en LeverAcc y operar | Una billetera de financiación con el USDC y los activos para gas que pide la configuración, o una cuenta de trading existente de LeverAcc | La creación, la vinculación, el préstamo y el inicio de una estrategia son acciones independientes |
 
 ## Cupo de billeteras API y revocación de autorizaciones sin uso
 
@@ -64,9 +64,11 @@ En cuentas de **billetera API y subcuentas de Hyperliquid**, la comprobación pr
 
 ## Tipo de cuenta billetera API de Owly
 
-Este tipo usa **una cuenta principal de Hyperliquid por cuenta de trading, con una dirección EVM que contiene los fondos**. Las subcuentas nativas de Hyperliquid corresponden a otro tipo de cuenta. Si quieres añadir varias cuentas de trading de este tipo, usa una dirección principal distinta para cada una. Crear varias billeteras API para la misma cuenta principal no crea varias cuentas de trading. Una de las direcciones principales puede ser la que ya usas para iniciar sesión en Owly.
+Si la cuenta ya figura en Owly, consulta su dirección de trading y sus autorizaciones en los detalles. Para renovar una autorización no necesitas volver a añadir la cuenta.
 
-Selecciona el tipo de cuenta billetera API, que figura como **API La bolsa**, introduce el nombre de la cuenta y pulsa **Connect** para conectar tu billetera de trading de Hyperliquid. Comprueba la dirección en pantalla. Puede coincidir con la de inicio de sesión en Owly. Si la dirección aún está inactiva en Hyperliquid, sigue el paso de depósito y espera a la activación antes de continuar. Para este tipo de cuenta no se admiten direcciones propietarias de agente, vault ni subcuenta nativa. El proceso genera la billetera API sin pedirte su clave privada.
+En Crear subcuenta elige Subcuenta (cartera de agente) para este ejemplo. Usa una API Wallet como agente. Comprueba cuenta principal y nombre. Selecciona «Usar cartera» si ya tienes cartera de trading o «Crear cartera» solo si necesitas otra y la opción aparece. Verifica la dirección. Las opciones varían según el inicio de sesión.
+
+Comprueba la dirección de trading que aparece al depositar. El saldo de tu cartera de acceso no se transfiere automáticamente.
 
 Owly comprueba si la cuenta de trading usa el modo **Cuenta unificada** y te solicita una firma para habilitarlo si hace falta. A continuación, genera y almacena de forma segura una billetera API, muestra su dirección pública y solicita la autorización de la billetera de trading conectada. Si se requiere la **autorización de la comisión de Builder**, revisa el límite y complétala. Las autorizaciones ya confirmadas se omiten.
 
@@ -78,7 +80,7 @@ Para tu primera cuenta, sigue la guía de [inicio rápido](/es/guide/quick-start
 
 ## Subcuenta de Hyperliquid
 
-Es una **subcuenta nativa** de una cuenta principal de Hyperliquid. Las cuentas del tipo billetera API usan directamente cuentas principales de Hyperliquid. Según las [reglas de Hyperliquid](https://hyperliquid.gitbook.io/hyperliquid-docs/trading/sub-accounts), alcanzar **$100,000 de volumen de trading** habilita hasta **10** subcuentas. Cada **$100,000,000 de volumen** adicional añade una subcuenta, hasta un máximo de **50**. Diez es el cupo inicial. El límite de cuentas de Owly se aplica por separado.
+A 2026-12-22 [Hyperliquid](https://hyperliquid.gitbook.io/hyperliquid-docs/trading/sub-accounts) permite hasta 10 subcuentas nativas al acumular 100 000 USD de volumen en la principal y 1 más por cada 100 millones de USD adicionales, hasta 80. El formulario de Owly calcula hasta 50. Los cupos de importación y autorización API son distintos.
 
 Inicia sesión en Owly con la billetera principal de Hyperliquid propietaria de la subcuenta. Selecciona **Hyperliquid Subaccount** para cargar sus subcuentas. Elige una subcuenta existente e introduce un nombre. Owly comprueba el modo Cuenta unificada de la cuenta principal, solicita una firma para activarlo si hace falta y genera y almacena una billetera API exclusiva para la importación. Revisa la dirección de la billetera API generada y usa la **billetera principal** para autorizarla y, si hace falta, autorizar la comisión de Builder. El proceso no requiere crear una billetera API en Hyperliquid ni introducir su clave privada. El selector excluye las subcuentas ya añadidas.
 
@@ -92,7 +94,7 @@ Para delegar la gestión, consulta la [guía para propietarios de activos](/es/g
 
 ## Préstamos en cadena (alfa)
 
-El tipo **Préstamos en cadena** conecta una cuenta de LeverAcc para operar con USDC prestado a cambio de garantías. Elige esta opción directamente en el selector de tipos de cuenta, donde figura como **Enlaces en cadena**.
+El tipo Préstamos en cadena conecta una cuenta de LeverAcc para operar con USDC prestado a cambio de garantías. Elige esta opción directamente en el selector de tipos de cuenta, donde figura como Enlaces en cadena.
 
 <Warning>
 Este tipo de cuenta está en **fase alfa**. Puedes seleccionar una cuenta para copiar operaciones cuando tenga una vinculación de proyecto verificada y una autorización de ejecución válida. El selector del bot de cuadrícula excluye las cuentas de LeverAcc. Una vez añadida la cuenta, el préstamo y el inicio de la estrategia requieren acciones por separado. La disponibilidad depende de la configuración actual de la aplicación y de las verificaciones del protocolo.
@@ -119,5 +121,7 @@ El tipo de cuenta con gestión de Owly (`sub`) se ha retirado para nuevas altas,
 - Una billetera API comprometida puede usarse para operar sin tu permiso y provocar pérdidas. Si se filtra, detén el bot asociado y revoca la autorización en Hyperliquid. Si vence o necesitas reemplazarla, sigue las indicaciones de actualización en la gestión de cuentas de Owly.
 
 <Card title="Inicio rápido" href="/es/guide/quick-start" icon="rocket">
-Elige si quieres usar la misma dirección o una dirección de trading distinta y añade tu cuenta paso a paso.
+Prepara una cartera de trading independiente o crea una si aparece la opción. Comprueba la dirección de depósito, la activación y las autorizaciones.
 </Card>
+
+[Gestión de activos](/es/guide/asset-management) · [Suscripción Prime, pago y vencimiento](/es/guide/membership)

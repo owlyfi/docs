@@ -6,15 +6,17 @@ icon: "book"
 
 ## Tipos de cuentas
 
-A Hyperliquid **API Wallet** es un agente firmante autorizado, no una nueva cuenta maestra con fondos. Owly admite tres tipos de cuentas comerciales:
+Una **cartera API** de Hyperliquid es un agente firmante autorizado, no una nueva cuenta maestra con fondos. Owly admite tres tipos de cuentas comerciales:
 
 - **API Wallet**: conecta una dirección maestra/EVM Hyperliquid a través de un agente autorizado. Los fondos permanecen en esa dirección comercial.
 - **Hyperliquid Subcuenta**: conecta una subcuenta nativa. Puede seleccionar una subcuenta existente o crear una en el flujo de incorporación admitido cuando la billetera principal cumpla con los requisitos de Hyperliquid.
 - **Préstamos en cadena (Alfa)**: conecta una cuenta LeverAcc, que utiliza préstamos USDC respaldados por garantías. Al vincular la cuenta no se inicia el comercio; Posteriormente se puede configurar para el copia de operaciones. El selector de cuenta Grid actual excluye este tipo.
 
-Su cuenta principal Owly maneja el inicio de sesión y la administración. Una cuenta comercial mantiene o accede al capital utilizado por su estrategia. Estos roles pueden utilizar la misma dirección o direcciones diferentes; Agregar una dirección independiente no mueve automáticamente los fondos de su billetera de inicio de sesión.
+Al añadir una subcuenta con cartera de agente, elige una dirección de trading distinta tanto de la dirección principal de Owly como de la de inicio de sesión actual. Esta regla también se aplica si eliges una cartera que ya tienes. Si hay un conflicto, cambia de cartera y vuelve a conectarte. Para crear o importar una subcuenta nativa de Hyperliquid se necesita la autorización de su cartera principal.
 
-Owly genera y almacena los agentes de firma de billetera API utilizados para los dos primeros tipos de cuentas. La autorización proviene de la billetera comercial o de la billetera maestra de la subcuenta nativa. Los tres tipos de cuentas comparten un límite de **10 cuentas comerciales activas por Owly cuenta principal**. La elegibilidad y las cuotas de la subcuenta nativa de Hyperliquid están separadas.
+El titular autoriza al agente de trading. El cupo de cuentas activas se calcula aparte.
+
+Los tres tipos comparten un cupo de cuentas de trading activas. Por defecto es 1 en el plan normal y 10 en [Prime](/es/guide/membership). Con 1/1 o 10/10 no quedan plazas. Comprueba tu cupo individual. Conservar cuentas no implica poder añadir otras. Revisa posiciones antes de eliminarlas.
 
 Lea [Tipo de cuenta](/es/guide/account-types) para conocer los requisitos previos y los límites de seguridad, o siga [Inicio rápido](/es/guide/quick-start).
 
@@ -26,16 +28,16 @@ Compare métricas durante el mismo período de tiempo y alcance de cuenta. Un va
 
 Los depósitos y retiros son movimientos de capital, no ganancias comerciales. Por lo tanto, un simple cambio en el valor de la cuenta dividido por su saldo inicial puede alterar el desempeño.
 
-El copy trading **resumen de la cartera** utiliza la contabilidad de acciones NAV. Los flujos de capital externos agregan o eliminan acciones, y el valor de la cuenta por acción determina el NAV:
+El NAV usa unidades de cálculo. Con NAV 1, ingresar 100 añade 100 unidades sin beneficio ni compra de acciones. Los modos unificado y de margen de cartera incluyen perpetuos, contado, bóvedas y staking. Otros modos admitidos valoran perpetuos. Compara períodos iguales. Si faltan registros o flujos puede faltar el ROI.
 
 ```text
-NAV = Account value / Shares
-ROI = (Ending NAV / Starting NAV - 1) × 100%
+NAV = Valor de la cuenta / Unidades de cálculo
+ROI = (NAV final / NAV inicial - 1) × 100%
 ```
 
-Para cuentas unificadas y de margen de cartera, este cálculo utiliza la valoración de cuenta combinada, incluido el valor perpetuo, al contado, de bóveda y de participación. Otros modos de cuenta admitidos utilizan la valoración de cuenta perpetua. En consecuencia, la cartera ROI puede tener un alcance diferente al PnL perpetuo que se muestra junto a ella.
+El PnL combinado incluye cuentas inactivas dentro de la selección y excluye transferencias. El contado puede diferenciarlo del PnL de perpetuos.
 
-Otras superficies, incluidas las estadísticas de los comerciantes y los informes de rendimiento, pueden utilizar diferentes períodos y cálculos de rentabilidad. Por ejemplo, los informes de rendimiento backend ajustan el capital según el momento de los flujos de efectivo utilizando Modified Dietz. Lea la información sobre herramientas de la métrica y el alcance seleccionado en lugar de asumir que cada etiqueta ROI usa una fórmula. La falta de un historial de cuenta, datos del libro mayor o flujos de efectivo no respaldados pueden hacer que una devolución no esté disponible.
+[Descripción general de la cartera](/es/guide/dashboard)
 
 ### Relación de Sharpe
 
@@ -70,3 +72,16 @@ Las estrategias de copia individuales pueden tener límites de pérdida, obtenci
 La cartera SL/TP rastrea las líneas base configuradas de capital inicial y ganancias, con umbrales separados de pérdida, obtención de ganancias y reducción. Revise las cuentas cubiertas, verifique el intervalo y los valores de activación al guardarlo o recalibrarlo. Es más amplia que una orden de suspensión en una posición.
 
 Estos controles pueden iniciar un cierre de protección cuando se detectan sus condiciones. Los intervalos de votación, la disponibilidad de datos, la liquidez y la ejecución afectan el resultado final; un umbral configurado no garantiza un precio de salida exacto ni preserva el capital. Consulte [Gestión de riesgos](/es/advantages/risk-management).
+
+## Pregunta a Owly
+
+Indica página, cuenta o trader, mercado y período. Comprueba fuentes y fechas y pregunta qué datos faltan. El asistente es de solo lectura. No puede firmar, cambiar ajustes ni confirmar ejecuciones por ti. Verifica las operaciones en tu cuenta. Nunca compartas claves ni frases de recuperación.
+
+## Buscar por término
+
+- [Posición y exposición netas de ballenas, Bias y SMA](/es/guide/whales)
+- [Interés abierto (OI) y saldos](/es/guide/flows)
+- [Explore y dificultad de copia](/es/guide/copy-trading)
+- [Datos de mercado y reproducción](/es/guide/trading-terminal)
+
+[Cómo consultar las señales](/es/guide/signals) · [Suscripción Prime, pago y vencimiento](/es/guide/membership) · [Nombres de las estrategias](/es/guide/strategy-names)

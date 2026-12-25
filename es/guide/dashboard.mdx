@@ -1,10 +1,10 @@
 ---
 title: "Descripción general de la cartera"
-description: "Leer copia del valor de la cuenta comercial, PnL, NAV ROI y estado de la estrategia"
+description: "Consulta el valor de las cuentas de copia, el PnL, la rentabilidad y el estado de la estrategia"
 icon: "chart-line"
 ---
 
-Abra **Copy Trading → Portfolio** para ver sus cuentas de copy trading juntas. La administración de cuentas está disponible por separado en **Cuentas**, y las estrategias de Grid tienen su propia página en **Trading Bots**.
+[Cartera](https://app.owly.fi/portfolio) · [Historial](https://app.owly.fi/history) · [Cuentas](https://app.owly.fi/accounts) · [Trading en cuadrícula](https://app.owly.fi/trading-bots/grid)
 
 ## Resumen de cartera
 
@@ -15,10 +15,10 @@ La descripción general muestra cuatro métricas resumidas para las cuentas de c
     Valor de la cuenta corriente para las cuentas cubiertas. Esto no está simplemente disponible USDC, y el valor de la posición abierta no debe agregarse nuevamente a un saldo de capital que ya lo incluya.
   </Card>
   <Card title="Total PnL" icon="trending-up">
-    Perpetuo agregado PnL para el período seleccionado. Es distinto de un cambio en el valor total de la cuenta causado por depósitos o retiros.
+    El PnL combinado incluye cuentas inactivas dentro de la selección y excluye transferencias. El contado puede diferenciarlo del PnL de perpetuos.
   </Card>
   <Card title="ROI" icon="percent">
-    Rendimiento calculado utilizando la contabilidad de acciones NAV y los flujos de capital registrados, con un alcance de valoración determinado por el modo de cada cuenta.
+    La rentabilidad se basa en el cambio del NAV por unidad y ajusta los flujos externos. La valoración depende del modo de cuenta.
   </Card>
   <Card title="Cuentas de copia activa" icon="copy">
     Número de cuentas de copy trading actualmente marcadas como activas. Varias cuentas que copian al mismo operador todavía se cuentan por separado.
@@ -29,9 +29,11 @@ Los saldos, el estado de la estrategia, el historial y los cálculos de rendimie
 
 ## Gráficos de rendimiento
 
-Cambie entre **PnL** y **Valor de cuenta**. La serie seleccionada determina lo que representa la línea; la línea PnL no es una curva de acciones.
+Puedes alternar entre **PnL** y **Valor de la cuenta**. La curva de PnL muestra las ganancias y pérdidas del período. La curva de valor de la cuenta también refleja los depósitos y retiros.
 
-Los períodos disponibles son **1D, 7D, 30D, 60D, 90D y Todos**. Las vistas 60D y 90D se derivan de un historial más largo disponible. **Todos** utiliza el historial de cuenta disponible, que no es necesariamente el tiempo desde el registro de Owly.
+1D · 7D · 30D · 60D · 90D · Todo
+
+Las tarjetas también usan NAV a corto plazo. Un dato ausente no equivale al 0%. Se usan los extremos de los registros de cada cuenta, el intervalo común para 60 o 90 días y solo el historial disponible en Todo.
 
 El color de ganancia/pérdida del gráfico sigue el estado PnL mostrado. No marca cada sección de una curva de valor de cuenta como un período independientemente rentable o perdedor.
 
@@ -47,27 +49,25 @@ Cada tarjeta combina el saldo de la cuenta, la configuración de la copia guarda
 | **Estado** | Si la copia está activa o inactiva; una estrategia ociosa todavía puede tener posiciones |
 | **Configuraciones guardadas** | La configuración de copia actual de la cuenta, incluidos los umbrales SL/TP configurados |
 
-Las métricas de rentabilidad a corto plazo de las tarjetas pueden comparar el PnL perpetuo con el capital ajustado por los flujos de efectivo registrados. Su cálculo y alcance de capital difieren del NAV ROI del resumen; compare la información sobre herramientas y las advertencias de datos, así como el porcentaje mostrado.
-
 Detener la copia y cerrar posiciones son operaciones separadas. Marque la opción **cerrar posiciones** del cuadro de diálogo de parada y verifique el estado y las posiciones de la cuenta resultante.
 
 ## Comprensión de la cartera ROI
 
-La descripción general utiliza la contabilidad de acciones NAV para separar los cambios de capital externo de los rendimientos:
+El NAV usa unidades de cálculo. Con NAV 1, ingresar 100 añade 100 unidades sin beneficio ni compra de acciones. Los modos unificado y de margen de cartera incluyen perpetuos, contado, bóvedas y staking. Otros modos admitidos valoran perpetuos. Compara períodos iguales. Si faltan registros o flujos puede faltar el ROI.
 
 ```text
-NAV = Account value / Shares
-ROI = (Ending NAV / Starting NAV - 1) × 100%
+NAV = Valor de la cuenta / Unidades de cálculo
+ROI = (NAV final / NAV inicial - 1) × 100%
 ```
-
-Los depósitos y retiros agregan o eliminan acciones utilizando el NAV rastreado. Para las cuentas unificadas y de margen de cartera, el alcance de la valoración incluye activos perpetuos, al contado, de bóveda y de participación. Otros modos admitidos utilizan el valor de cuenta perpetuo. Por lo tanto, una cartera puede combinar alcances de cuenta, mientras que su PnL mostrado permanece perpetuo PnL.
 
 ROI no está disponible cuando no se puede establecer el historial de cuenta requerido, el modo de cuenta o la información del libro mayor, o cuando no se puede clasificar un flujo de efectivo relevante. No sustituya ese valor no disponible por una simple fórmula de cambio de saldo.
 
 ## Cartera SL/TP
 
-Utilice el control de estrategia de cartera para configurar umbrales de pérdida, obtención de beneficios y reducción desde niveles altos para las cuentas de copy trading cubiertas. Revise las cuentas cubiertas, las líneas de base, los valores de activación actuales y el intervalo de verificación. Guardar, deshabilitar y recalibrar son acciones separadas.
+Distingue el stop por posición, la salida de la cuenta de copia y el disparador de cartera. Comprueba porcentaje sobre capital inicial, caída desde máximos, intervalo y activación tras guardar. Desactivar difiere de restablecer la base. Tras activarse revisa por cuenta estado, órdenes, posiciones, errores de cierre y deuda. No hay garantía de pérdida máxima.
 
 <Tip>
 Compare PnL y ROI durante el mismo período, luego verifique las tarifas, la financiación y el alcance de la cuenta cubierta. Consulte [Conceptos básicos](/es/guide/concepts) y [Gestión de riesgos](/es/advantages/risk-management) para conocer los límites de cálculo y control.
 </Tip>
+
+[Copia de operaciones](/es/guide/copy-trading) · [Gestión de riesgos](/es/advantages/risk-management)

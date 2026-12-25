@@ -10,7 +10,7 @@ Open **Trade** at [app.owly.fi/trade](https://app.owly.fi/trade) to view market 
 
 In your own Trade session, the trading address is your **authenticated Owly login wallet**. The terminal does not use the copy-trading account selector. Connecting a separate account in a copy-trading setup dialog does not switch the terminal's trading identity.
 
-Owly uses Privy for external wallet connection. The current login supports wallets; it does not create an embedded wallet or offer email or social login. Check the displayed address and network before each funding or trading action.
+Check the wallet shown after signing in. Depending on the login method, an external or embedded wallet may confirm steps together or separately. Verify activation, account mode, trading agent and Builder ceiling. Signing out does not stop a strategy. Stopping does not revoke its agent. Revocation can prevent cleanup. Check open orders and positions.
 
 ## Set up trading authorization
 
@@ -40,7 +40,7 @@ The integrated funding flow supports **Arbitrum One mainnet only**. It uses the 
 
 The initial source-wallet balance check requires at least **1 unit of the selected token** for an activated account or **2 units** for an unactivated address. These are balance checks, not a guaranteed minimum accepted deposit. The final deposit amount must exceed the **current CCTP fee plus any account activation fee**; swaps and gas also require sufficient funds. Use the fee quote and estimated receipt displayed before signing.
 
-The same funding component can appear while creating an API Wallet copy-trading account. In that setup, it funds the **trading wallet explicitly selected in the dialog**, which may differ from your login wallet. See [Quick Start](/guide/quick-start).
+[Quick Start](/guide/quick-start) · [Asset Management](/guide/asset-management)
 
 ## Withdraw to Arbitrum
 
@@ -56,7 +56,13 @@ The effective minimum therefore depends on the live fee and account state. Revie
 
 ## Orders and account history
 
-The terminal provides Market, Limit, and TWAP order entry. The Grid choice in its order menu is currently a preview with submission disabled; use [Trading Bots → Grid Trading](/guide/grid-bot) for the separate grid bot.
+### Market, Limit, TWAP and Scale
+
+Check spot versus perpetual, quote currency and book size. Last trade and mark price can differ. Hourly funding, 8-hour equivalent and annualized rate are alternative views. Never add them. In trader replay two adds and one exit may describe a single closed trade, with approximate prices or gaps. Check unrealized PnL separately.
+
+### Scale
+
+Choose 2–100 limit orders and a start and end price. Prices must remain distinct at market precision. Preview total size, size skew and each order. If only some succeed, reconcile before retrying. TWAP splits by time. The terminal grid is a preview. Use the [standalone grid](/guide/grid-bot) for ongoing maintenance.
 
 Select the market, direction, price or duration, size, and any available risk settings, then review the confirmation. Market-specific precision, margin, order minimums, and current market data can block an action. Account panels include balances, positions, open orders, TWAP, trade history, funding history, order history, and transfers. Selecting a market does not mean every account-history row belongs to that market; action availability is checked separately.
 
@@ -71,3 +77,5 @@ https://app.owly.fi/trade?ghost=0x1111111111111111111111111111111111111111
 Replace the example with a valid 42-character EVM address. Ghost mode is **read-only**: you can browse markets and the address's available public balances, positions, orders, and history. It does not enable trading, cancelling, deposits, or withdrawals for that address. The Copy Trading action opens the trader's copy-trading flow, where you must select your own account and confirm separately.
 
 Use the Ghost exit control to return to your own terminal. An invalid Ghost address displays an error instead of switching to a different account.
+
+[Hyperliquid whales and position maps](/guide/whales) · [Wall Street and Onchain](/guide/flows)

@@ -10,7 +10,7 @@ Owly connects trading accounts through wallet signatures and authorized trading 
 
 | Role | Current behavior |
 | --- | --- |
-| **Owly login wallet** | Signs in and manages accounts; it can also be the trading owner |
+| **Owly login wallet** | Sign in to manage accounts. Where offered, email or Google sign-in can also let you create an embedded wallet. Check the trading address separately before funding. |
 | **Trading owner/master wallet** | Holds or controls the funded account and signs owner-required authorizations and withdrawals |
 | **Copy trading API Wallet** | Generated and stored by Owly during setup; used to sign authorized strategy actions |
 | **Trade terminal API Wallet** | Stored persistently in this device’s browser by the current Trade interface |
@@ -34,6 +34,12 @@ A leaked trading API key can enable malicious trading and losses. Non-custodial 
 - Use a trusted device for Trade authorization. Clearing browser storage may remove locally stored trading credentials and pending-operation recovery; it does not revoke a Hyperliquid authorization.
 - Stop the affected bot and inspect remaining positions and orders. To revoke an API Wallet, use the owning master wallet on [Hyperliquid's API page](https://app.hyperliquid.xyz/API).
 - Update the corresponding Owly authorization before restarting. LeverAcc uses its dedicated execution-wallet update flow.
-- Removing an Owly fund manager removes management access; it does not automatically stop running bots or revoke protocol authorizations.
+- Removing an Owly manager removes management access; it does not automatically stop running bots or revoke protocol authorizations.
 
 For funding entry points and owner signatures, read [Asset Management](/guide/asset-management). For delegation scope, read [For Asset Owners](/guide/owner-guide).
+
+## Account access
+
+Check the wallet shown after signing in. Depending on the login method, an external or embedded wallet may confirm steps together or separately. Verify activation, account mode, trading agent and Builder ceiling. Signing out does not stop a strategy. Stopping does not revoke its agent. Revocation can prevent cleanup. Check open orders and positions.
+
+[Security & Risks](/faq/security)

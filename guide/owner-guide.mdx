@@ -13,7 +13,7 @@ Sign in to [Owly](https://app.owly.fi/accounts) as the asset owner. For an ordin
 ### Add a Native Hyperliquid Sub-account
 
 1. Sign in with the Hyperliquid master wallet that owns, or will create, the native sub-account.
-2. Open account management, choose **Create Sub Account**, then **Hyperliquid Sub-account**.
+2. [Accounts](https://app.owly.fi/accounts) → Create Sub-Account → Hyperliquid Sub-Account
 3. Select an existing sub-account. If eligible, you can choose **Create Sub-account** in the same form, enter a unique name of up to 16 characters, and follow the authorization and creation prompts. Owly first prepares or reuses the normal API Wallet authorization needed by this flow. Check the wallet address and the result before continuing.
 4. If creation is unconfirmed, refresh the sub-account list to check the original attempt before creating again.
 5. Enter the account's display name and continue. Review and sign any required Unified Account enablement, dedicated API Wallet approval, and Builder fee authorization with the master wallet.
@@ -27,12 +27,12 @@ Native sub-accounts have no private key of their own. Their master wallet author
 
 ## Add a Manager
 
-The manager must be a registered Owly user with an EVM address. You cannot add yourself or add the same manager twice. Each owner can add **up to 20 managers**.
+The manager must be a registered Owly user with an EVM address. You cannot add yourself or add the same manager twice. Each owner can add **up to 2 managers**.
 
-1. In account management, find **Manager Accounts** and select **Add Manager**.
+1. [Accounts](https://app.owly.fi/accounts) → Delegation → Managers → Add manager
 2. Enter the manager's registered wallet address and an optional nickname.
 3. Review the **View**, **Start Bot**, and **Stop Bot** permissions. All three are selected by default; keep only the permissions you intend to grant.
-4. Confirm. The manager can use **Managed Sub Accounts** to access your accounts according to those permissions.
+4. Confirm the permissions. The manager can then open **Managed Sub-Accounts** under Delegation and act only within the permissions granted.
 
 <Warning>
 This grants access across your active accounts, including future additions. Review the full owner-level scope before confirming. A dedicated trading sub-account does not make the manager authorization specific to that sub-account.
@@ -60,7 +60,7 @@ Review account balances, positions, orders, P&L, and bot status in account manag
 
 ## Change or Remove a Manager
 
-Use **Edit** on the manager card to update its nickname or permissions. Use **Remove** to revoke that owner's authorization for the manager.
+Edit the manager’s entry to change their nickname or permissions. Remove them to revoke their access to your accounts.
 
 **Removing a manager does not automatically stop running bots, close positions, cancel orders, or revoke Hyperliquid API Wallet approvals.** If you want trading to end, stop or close each affected bot yourself and verify its state and remaining exposure. Removing one manager also does not revoke another manager's access.
 
@@ -73,13 +73,13 @@ If an API Wallet may be compromised, stop the affected automation and review its
     The current manager relationship covers the owner's active accounts. Creating a separate native sub-account under that owner does not narrow the grant to one account.
   </Accordion>
   <Accordion title="Why did adding a manager fail?">
-    Check the EVM address, confirm the manager has registered, and ensure it is not your own address or an existing manager. The owner limit is 20 managers.
+    Check the EVM address, confirm the manager has registered, and ensure it is not your own address or an existing manager. The owner limit is 2 managers.
   </Accordion>
   <Accordion title="Why is native sub-account creation unavailable?">
     Follow the eligibility and capacity result in the form. You can still select an existing eligible sub-account. If creation is unconfirmed, refresh before retrying to avoid duplicates.
   </Accordion>
-  <Accordion title="Can the manager withdraw funds?">
-    Owly's View / Start / Stop permissions do not grant withdrawal or transfer authority. The owner's wallet and the account's protocol rules govern those actions.
+  <Accordion title="Can a manager withdraw funds?">
+    Owly’s View, Start and Stop permissions do not authorize withdrawals or transfers. Those actions require the owner’s wallet and follow the rules of the account’s protocol.
   </Accordion>
 </AccordionGroup>
 
@@ -91,3 +91,5 @@ If an API Wallet may be compromised, stop the affected automation and review its
     Review funding, withdrawals, and account-specific limits.
   </Card>
 </CardGroup>
+
+[Accounts](https://app.owly.fi/accounts) · [Account Type](/guide/account-types) · [Asset Management](/guide/asset-management)

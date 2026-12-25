@@ -72,7 +72,7 @@ Los tres dígitos solo reflejan la cobertura de activos y la identificación ent
 ## Tabla de ejemplos
 
 <Note>
-Salvo las estrategias ya activas (como `WT101`), los códigos siguientes ilustran la convención de nombres y no representan un compromiso de lanzamiento ni una garantía de resultados.
+Los códigos ilustran la nomenclatura. Confirma si puedes iniciar una instancia o solo gestionar una existente. W indica [señales de ballenas](/es/guide/signals). Ni W ni Prime garantizan acceso o rendimiento.
 </Note>
 
 | Código | Línea y cobertura | Ejemplo descriptivo |
@@ -88,13 +88,9 @@ Salvo las estrategias ya activas (como `WT101`), los códigos siguientes ilustra
 | `M101` | Enfocada · Creación de mercado | Creación de mercado en capas externas de liquidez |
 | `X301` | Multimercado · Multiestrategia | Cartera compuesta multimercado todoterreno |
 
-## Atributos dinámicos fuera del código
+## Antes de usar la estrategia
 
-Los atributos que cambian con el mercado o la configuración del usuario se muestran en la página de detalle de la estrategia, no en el código:
-
-- **Universo de activos y resumen**: Se muestran en el subtítulo y en las etiquetas de filtro (como `BTC`, `ETH`, `Crypto`, `TradFi` y `Cross-Market`).
-- **Capacidad de capital y mínimo recomendado**: Dado que la liquidez on-chain varía dinámicamente, no se codifican en el nombre; consulta la barra de capacidad en vivo y el mínimo orientativo en la página de la estrategia.
-- **Exposición al riesgo / niveles de apalancamiento** (como `0.3×`, `0.6×`, `1.0×`): Se seleccionan como perfiles de ejecución al asignar capital y no ocupan nuevos códigos de estrategia.
+Revisa mercados, capacidad, mínimo y riesgo disponibles. Comprueba exclusividad de la cuenta, conflictos, simulación u órdenes reales y cuándo se aplica lo guardado. Lee el alcance de detener o finalizar y revisa órdenes y posiciones restantes. Los niveles son ejemplos.
 
 ## Versiones y retirada permanente
 
@@ -103,3 +99,5 @@ Los atributos que cambian con el mercado o la configuración del usuario se mues
 - **Retirada permanente**: Cuando una estrategia deja de operar, su código pasa a estado **`Retired`** y se archiva de forma permanente sin reutilizarse jamás, garantizando la auditabilidad del historial.
 
 El código describe el motor de rentabilidad, la fuente de señales y la cobertura de activos; no indica resultados futuros ni nivel de riesgo. Consulta [Gestión de riesgos](/es/advantages/risk-management).
+
+[Cómo consultar las señales](/es/guide/signals) · [Suscripción Prime, pago y vencimiento](/es/guide/membership)

@@ -10,7 +10,7 @@ Abra **Trade** en [app.owly.fi/trade](https://app.owly.fi/trade) para ver gráfi
 
 En su propia sesión comercial, la dirección comercial es su **autenticada Owly billetera de inicio de sesión**. El terminal no utiliza el selector de cuentas de copy-trading. Conectar una cuenta separada en un cuadro de diálogo de configuración de copy-trading no cambia la identidad comercial del terminal.
 
-Owly usa Privy para la conexión de billetera externa. El inicio de sesión actual admite billeteras; no crea una billetera integrada ni ofrece correo electrónico o inicio de sesión social. Verifique la dirección y la red mostradas antes de cada acción comercial o de financiación.
+Comprueba la cartera al acceder. Según el método, la cartera externa o integrada puede agrupar o separar las confirmaciones. Verifica activación, modo, agente y límite Builder. Cerrar sesión no detiene la estrategia. Detenerla no revoca al agente. Revocarlo puede impedir el cierre. Revisa órdenes y posiciones.
 
 ## Configurar autorización comercial
 
@@ -31,7 +31,7 @@ Utilice la terminal comercial solo en un dispositivo que usted controle. Una bil
 
 ## Depósito desde Arbitrum
 
-El flujo de financiación integrado admite **Arbitrum una red principal únicamente**. Utiliza el **USDC o USDT de la billetera seleccionada en Arbitrum**, luego deposita USDC en la cuenta Hyperliquid de esa billetera a través de CCTP.
+El flujo de financiación integrado admite únicamente la red principal **Arbitrum One**. Utiliza el **USDC o USDT de la billetera seleccionada en Arbitrum**, luego deposita USDC en la cuenta Hyperliquid de esa billetera a través de CCTP.
 
 - USDT primero debe cambiarse por USDC.
 - Si la financiación de USDC carece de suficiente ETH para gas, el flujo puede ofrecer un intercambio de USDC a ETH cuando estén disponibles una cotización respaldada y el servicio requerido.
@@ -40,7 +40,7 @@ El flujo de financiación integrado admite **Arbitrum una red principal únicame
 
 La verificación inicial del saldo de la billetera de origen requiere al menos **1 unidad del token seleccionado** para una cuenta activada o **2 unidades** para una dirección no activada. Estos son cheques de saldo, no un depósito mínimo aceptado garantizado. El monto del depósito final debe exceder la **tarifa CCTP actual más cualquier tarifa de activación de cuenta**; Los swaps y el gas también requieren fondos suficientes. Utilice la cotización de honorarios y el recibo estimado que se muestran antes de firmar.
 
-El mismo componente de financiación puede aparecer al crear una cuenta de copy-trading API Wallet. En esa configuración, financia la billetera comercial **seleccionada explícitamente en el cuadro de diálogo**, que puede diferir de su billetera de inicio de sesión. Consulte [Inicio rápido](/es/guide/quick-start).
+[Inicio rápido](/es/guide/quick-start) · [Gestión de activos](/es/guide/asset-management)
 
 ## Retirar a Arbitrum
 
@@ -56,7 +56,13 @@ Por lo tanto, el mínimo efectivo depende de la tarifa activa y del estado de la
 
 ## Órdenes e historial de cuenta
 
-La terminal proporciona entrada de órdenes de mercado, límite y TWAP. La opción Cuadrícula en su menú de pedidos es actualmente una vista previa con el envío deshabilitado; use [Trading Bots → Grid Trading](/es/guide/grid-bot) para el robot de grid separado.
+### Mercado, límite, TWAP y Scale
+
+Comprueba contado o perpetuos, moneda cotizada y cantidades del libro. El último precio y el de marca pueden diferir. No sumes financiación horaria, equivalente a 8 horas y anualizada. En la reproducción, dos aumentos y una salida pueden formar una sola operación cerrada. Puede haber precios aproximados y lagunas. Revisa aparte el PnL no realizado.
+
+### Órdenes Scale
+
+Elige de 2 a 100 órdenes limitadas y los precios inicial y final. Los precios deben seguir siendo distintos al aplicar la precisión. Revisa cantidad total, distribución y órdenes. Si solo se acepta una parte, compruébala antes de reintentar. TWAP divide por tiempo. La cuadrícula del terminal es una vista previa. Usa la [cuadrícula independiente](/es/guide/grid-bot) para mantenimiento continuo.
 
 Seleccione el mercado, la dirección, el precio o la duración, el tamaño y cualquier configuración de riesgo disponible, luego revise la confirmación. La precisión, el margen, los pedidos mínimos y los datos actuales del mercado específicos del mercado pueden bloquear una acción. Los paneles de cuentas incluyen saldos, posiciones, órdenes abiertas, TWAP, historial comercial, historial de financiación, historial de órdenes y transferencias. Seleccionar un mercado no significa que todas las filas del historial de la cuenta pertenezcan a ese mercado; La disponibilidad de la acción se verifica por separado.
 
@@ -71,3 +77,5 @@ https://app.owly.fi/trade?ghost=0x1111111111111111111111111111111111111111
 Reemplace el ejemplo con una dirección EVM de carácter 42 válida. El modo fantasma es **de solo lectura**: puede explorar los mercados y los saldos, posiciones, órdenes e historial públicos disponibles de la dirección. No permite operaciones, cancelaciones, depósitos o retiros para esa dirección. La acción Copy Trading abre el flujo de copy-trading del operador, donde debe seleccionar su propia cuenta y confirmarla por separado.
 
 Usa el control de salida de Ghost para regresar a tu propia terminal. Una dirección Ghost no válida muestra un error en lugar de cambiar a una cuenta diferente.
+
+[Ballenas y mapas de posiciones de Hyperliquid](/es/guide/whales) · [Wall Street y ballenas en cadena](/es/guide/flows)

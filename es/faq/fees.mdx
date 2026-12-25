@@ -4,21 +4,21 @@ description: "Comisiones de trading de la plataforma, límites de autorización 
 icon: "receipt"
 ---
 
-Owly cobra comisiones de trading mediante el mecanismo de comisiones de Builder de Hyperliquid. Las tasas base van de **2–10 bps (0.02%–0.1%)** y dependen de la configuración de la estrategia elegida. Los descuentos por invitación que correspondan se aplican a esa tasa base.
+Owly aplica la comisión Builder a las ejecuciones elegibles. En [Hyperliquid](https://hyperliquid.gitbook.io/hyperliquid-docs/trading/builder-codes) se aplica a ambos lados de los perpetuos y solo a ventas al contado, excluyendo las compras al contado. Las comisiones del mercado son independientes.
 
-## Comisiones de trading de la plataforma
+Cuando se utiliza una tarifa recomendada para la copia estándar de operaciones, el intervalo es de 1–10 bps (0,01%–0,10%). La tarifa de la orden puede diferir de la recomendada.
 
-| Producto | Comisión | Cuándo se aplica |
-| :--- | :--- | :--- |
-| **Copia de operaciones** | **2–10 bps (0.02%–0.1%)**, según la comisión de Builder configurada para la estrategia | Sobre el volumen de las operaciones ejecutadas |
-| **Terminal de trading** | **0.02% (2 bps)** | Sobre el volumen de las operaciones ejecutadas desde el terminal |
-| **Bot de cuadrícula y otros bots configurados** | **2–10 bps (0.02%–0.1%)**, según la comisión de Builder configurada para la estrategia | Sobre el volumen de las operaciones ejecutadas por el bot |
+Si una orden del terminal incluye la comisión Builder de Owly, la tarifa es de 2 bps (0,02%). Que la comisión no se desglose por separado no significa que la operación sea gratuita.
 
-Un punto básico (bps) equivale al **0.01%**. Imagina una estrategia con una comisión base de Builder de **5.5 bps (0.055%)**. Una operación de 10,000 USDC genera una comisión de plataforma de `10,000 × 0.055% = 5.50 USDC` antes de aplicar descuentos. La tasa de 5.5 bps sirve como ejemplo. Las tasas base reales van de 2–10 bps según la configuración de cada estrategia.
+Consulta las comisiones aplicables antes de crear una estrategia, volver a iniciarla después de detenerla o cambiar el origen de la copia. Modificar otros ajustes puede dejar la tarifa sin cambios. Para las cuadrículas, las estrategias existentes y los planes de socios, consulta las tarifas y los requisitos de autorización de cada uno.
 
-<Note>
-Las comisiones de trading de la plataforma varían según la estrategia. La tasa de 2 bps corresponde al terminal. Comprueba la comisión de Builder y los descuentos aplicables a la estrategia antes de iniciarla o reanudarla.
-</Note>
+Para estrategias existentes consulta cada ejecución. Un descuento previo o la tarifa actual no determinan el coste de otra operación. Los planes de socios pueden tener requisitos y liquidación propios.
+
+## Ejemplo de costes
+
+En el programa estándar de invitaciones de Owly, vincular un código de invitación no reduce automáticamente la comisión Builder de la persona invitada.
+
+Por ejemplo, para una ejecución de 10 000 USDC sujeta a comisión, pagarías 5,50 USDC a una tarifa de 5,5 bps y 1 USDC a una tarifa de 1 bp (0,01%). Comprueba el importe cobrado en el registro de la ejecución. Consulta las [recompensas por invitación](/es/guide/referral).
 
 ## Límite de la autorización de Builder
 
@@ -26,15 +26,15 @@ La autorización estándar de Builder solicita una tasa máxima del **0.1% (10 b
 
 En algunos procesos de alta, la aplicación comprueba si la autorización existente cumple el mínimo exigido para ese proceso. La tasa autorizada por sí sola no determina la comisión que cobrará una estrategia.
 
-## Descuentos por invitación
-
-Durante el periodo de descuento, los usuarios invitados que cumplan los requisitos reciben una **reducción del 5% en la comisión de Builder aplicable** para las estrategias compatibles gestionadas por Owly, sea cual sea el nivel de la persona que los invitó. La duración se fija según la configuración vigente al vincular la invitación. La reducción se aplica directamente a la comisión y no genera un saldo que pueda retirarse. Consulta el [sistema de invitaciones](/es/guide/referral).
-
-Las recompensas por invitación se calculan sobre las comisiones de Builder efectivamente cobradas que cumplan los requisitos, después de aplicar los descuentos. A cada beneficiario se le aplica su porcentaje L1 o L2. El volumen total negociado y las comisiones del mercado de Hyperliquid quedan fuera del cálculo. El descuento empieza al vincular la invitación. Las recompensas pueden continuar después de que venza el descuento.
+[Suscripción Prime, pago y vencimiento](/es/guide/membership) · [Sistema de invitaciones](/es/guide/referral)
 
 ## Comisiones de rendimiento y de gestión
 
 El proceso de trading actual no añade una comisión de rendimiento ni de gestión a la comisión de Builder. La rentabilidad sigue dependiendo de las comisiones de trading, los pagos de financiación, los precios de ejecución y otros costes.
+
+## Suscripción Prime
+
+La cuota de la suscripción Prime es independiente de las comisiones de trading de la plataforma y de la autorización de Builder. Las cuotas de la suscripción Prime no son reembolsables y la suscripción Prime no se renueva automáticamente. Consulta [Suscripción Prime, pago y vencimiento](/es/guide/membership).
 
 ## Otros costes
 

@@ -72,7 +72,7 @@ The three-digit number encodes asset coverage breadth and peer identity. **Numbe
 ## Examples
 
 <Note>
-Except for currently live strategies (such as `WT101`), the codes below illustrate the naming convention and do not represent a product launch commitment or performance guarantee.
+Codes illustrate naming. Check actual access and whether you can start a new instance or only manage an existing one. W refers to [whale signals](/guide/signals). Neither W nor Prime guarantees access or performance.
 </Note>
 
 | Code | Line & Breadth | Example Description |
@@ -88,13 +88,9 @@ Except for currently live strategies (such as `WT101`), the codes below illustra
 | `M101` | Focused · Market Making | Outer-book liquidity market making |
 | `X301` | Cross-Market · Cross-Strategy | Cross-market multi-strategy all-weather portfolio |
 
-## Attributes Kept Outside the Code
+## What you can change
 
-Dynamic operational attributes live on the strategy detail page rather than inside the code:
-
-- **Trading universe & summary**: Displayed in the strategy subtitle and filter tags (such as `BTC`, `ETH`, `Crypto`, `TradFi`, and `Cross-Market`).
-- **Capital capacity & recommended minimum**: Because on-chain liquidity shifts over time, capacity and minimum thresholds are not baked into the code; refer to the live capacity bar and minimum-size guidance on the strategy page.
-- **Risk exposure / leverage tiers** (such as `0.3×`, `0.6×`, `1.0×`): Selected as execution configuration presets rather than consuming new strategy codes.
+Check available markets, capacity, minimum and risk settings on screen. Before confirming, verify account exclusivity, conflicts, simulation versus live orders, and when saved changes take effect. Read the stop or termination dialog and verify remaining orders and positions. Example tiers are illustrative.
 
 ## Versioning and Retirement
 
@@ -103,3 +99,5 @@ Dynamic operational attributes live on the strategy detail page rather than insi
 - **Permanent retirement**: When a strategy is discontinued, its code is marked **`Retired`** and permanently archived. Codes are never reused, ensuring historical records remain auditable.
 
 A strategy code describes the strategy's return engine, signal source, and coverage breadth; it says nothing about future results or risk level. See [Risk Management](/advantages/risk-management).
+
+[Reading signals](/guide/signals) · [Prime membership, payment and expiry](/guide/membership)

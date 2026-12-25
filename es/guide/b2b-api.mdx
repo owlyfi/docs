@@ -305,6 +305,12 @@ Expectativas de manejo del webhook:
 - asume que es posible realizar reintentos y entregas duplicadas
 - se basa únicamente en los campos de eventos externos y la semántica empresarial de Owly, no en los nombres de servicios internos ni en las máquinas de estado internas
 
+Los avisos pueden repetirse o llegar desordenados. Asócialos a la instancia con los identificadores acordados y verifica el estado sin duplicar acciones. Si el inicio agota el tiempo consulta primero por nombre. Si no se recibió, conserva hora y referencia anonimizada y consulta a soporte de socios antes de reintentar. El aviso no prueba el cierre total.
+
+### Ejemplo de aviso duplicado
+
+Si llegan dos avisos de estado de la misma instancia tras solicitar la parada, consulta el estado y concilia el resultado actual antes de actuar. El nombre por sí solo no distingue todos los eventos.
+
 ## Puntos finales del ciclo de vida de la estrategia
 
 ### Obtener estado

@@ -4,39 +4,19 @@ description: "Cómo encontrar, evaluar y copiar a traders"
 icon: "copy"
 ---
 
-
 Aprende a usar las funciones de copia de operaciones de Owly.
 
 ## Encuentra traders
 
-### Página Explorar
+Quants → Traders → [Selección Owly](https://app.owly.fi/copy-trading/explore) / [Guardados](https://app.owly.fi/copy-trading/favorites)
 
-Abre **Copiar trading → Explorar**. La página usa un **sistema de clasificación multidimensional** para ayudarte a identificar traders destacados («Smart Money») con un conjunto de métricas de rendimiento que incluye el ROI.
+Ejemplo con 1 000 USDC previstos. Filtra por caída histórica a 90 días, ordena, guarda y abre el perfil. Compara por separado el radar de 7/30/90/180 días. Dificultad de copia y capital sugerido orientan sobre viabilidad. Ningún umbral de Sharpe o caída garantiza seguridad. Revisa la exposición actual junto con cierres, ranking y análisis. Sin datos, el riesgo queda sin determinar.
 
-<CardGroup cols={2}>
-  <Card title="Clasificación inteligente" icon="trophy">
-    El algoritmo pondera los resultados para equilibrar rentabilidad, riesgo y estabilidad.
-  </Card>
-  <Card title="Filtros de rendimiento" icon="filter">
-    Filtra por ROI, porcentaje de aciertos y periodo.
-  </Card>
-  <Card title="Métricas de riesgo" icon="chart-line">
-    Consulta la caída desde máximos, el uso de apalancamiento y la volatilidad.
-  </Card>
-  <Card title="Estilo de trading" icon="sliders">
-    Busca traders cuyo estilo encaje con tu estrategia.
-  </Card>
-</CardGroup>
+### Simulación
 
-### Métricas clave
+[Simulación](https://app.owly.fi/portfolio/simulation)
 
-| Métrica | Qué observar |
-|--------|------------------|
-| **Puntuación en la clasificación** | Una puntuación más alta indica un mejor equilibrio general |
-| **Ratio de Sharpe** | Un valor superior a 2 indica una rentabilidad ajustada al riesgo excelente |
-| **Caída máxima (drawdown)** | Una caída menor suele implicar menos riesgo (< 20%) |
-| **Porcentaje de aciertos** | Busca más del 50% junto con una buena relación entre riesgo y beneficio |
-| **Frecuencia de operaciones** | Busca un nivel de actividad acorde con tus preferencias |
+Iníciala desde el perfil y comprueba aquí inicio y resultado. Las ganancias simuladas no se retiran. Al detenerla se conserva el resultado sin cerrar posiciones reales. Si no carga, verifica el estado. La copia real requiere seleccionar y confirmar una cuenta aparte.
 
 ## Empieza a copiar operaciones
 
@@ -88,10 +68,7 @@ Imagina que el capital total del trader es de **100,000 USDC** y el tuyo de **10
 
 ### Consulta el estado
 
-En **Copiar trading → Cartera** puedes consultar lo siguiente.
-- Estrategias de copia activas
-- Estado de la copia y posiciones disponibles
-- Rendimiento del periodo seleccionado
+[Cartera](https://app.owly.fi/portfolio)
 
 ### Detén la copia de operaciones
 
@@ -114,10 +91,14 @@ En **Copiar trading → Cartera** puedes consultar lo siguiente.
   En el cuadro de confirmación, la opción de cerrar posiciones viene seleccionada. Desmárcala si quieres detener la automatización y mantener las posiciones abiertas. Después de enviar la solicitud, comprueba las posiciones y órdenes restantes y el estado de cierre del bot. Una solicitud enviada correctamente puede dejar órdenes de cierre sin ejecutar. La deuda de LeverAcc se reembolsa por separado.
 </Note>
 
+Incluso a 1× revisa el límite relativo al patrimonio de origen, mercado, activo, ROE de posiciones previas, límites pendientes, TWAP y sincronización. Se pueden omitir posiciones anteriores y copiar nuevas ejecuciones. Al vender al contado, el saldo libre se redondea hacia abajo según la precisión. Puede quedar un resto por reservas o redondeo.
+
 ## Ajustes avanzados y límites de la cuenta
 
 La configuración de copia también permite elegir mercados al contado o de perpetuos, filtrar plataformas de ejecución, sincronizar posiciones periódicamente, copiar órdenes TWAP, sincronizar monedas de cotización y filtrar posiciones pequeñas. El efecto de estos ajustes depende de los mercados habilitados y de la garantía disponible. El filtro por ROE determina si se sincroniza una posición ya abierta por el trader de origen. Configura el stop-loss por separado.
 
 En **LeverAcc** no se pueden copiar órdenes pendientes. La vinculación del proyecto y la autorización de ejecución deben seguir vigentes. Después de añadir o financiar una cuenta, inicia la estrategia por separado para empezar a copiar operaciones.
 
-Abre **Historia de la operación** para ver las acciones anteriores del bot. Revisa los ajustes guardados y las ejecuciones reales después de iniciar o cambiar una estrategia. Consulta [Gestión de riesgos](/es/advantages/risk-management) y [Cartera y navegación](/es/guide/dashboard).
+Abre **Historia de la operación** para ver las acciones anteriores del bot. Revisa los ajustes guardados y las ejecuciones reales después de iniciar o cambiar una estrategia. Consulta [Gestión de riesgos](/es/advantages/risk-management) y [Descripción general de la cartera](/es/guide/dashboard).
+
+[Historial](https://app.owly.fi/history) · [Nombres de las estrategias](/es/guide/strategy-names) · [Terminal comercial](/es/guide/trading-terminal)

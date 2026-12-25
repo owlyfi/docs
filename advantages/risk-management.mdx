@@ -33,9 +33,11 @@ These are the starting values of the standard advanced-settings form. Existing a
 | Stop loss / take profit / drawdown stop | **Not set** | Enter the protective thresholds you want to use |
 | ROE catch-up filter | **Enabled, 10%** | Filters source positions for catch-up synchronization; it does not stop copying subsequent new orders or fills |
 | PE Ratio Cap | **30%** | Caps effective copy capital relative to source account value; this is not a maximum percentage per position |
-| Leverage synchronization | **Enabled, 83 seconds** | Follows the source trader's leverage settings; this is not a fixed maximum leverage cap |
+| Leverage synchronization | Enabled, 24 hours | Follows the source trader's leverage settings; this is not a fixed maximum leverage cap |
 | Position synchronization | **61 seconds** | Periodic synchronization when perpetual copying is enabled |
 | Skip low-liquidity markets | **Off** | When enabled, applies system-owned market eligibility thresholds |
+
+Position checks (61 seconds by default), leverage settings and order copying run separately. The form can vary with the source. Check your saved values. Intervals do not guarantee execution times.
 
 ## Portfolio SL/TP
 
@@ -67,3 +69,5 @@ Risk controls depend on data and execution. Market gaps, liquidity, outages, and
 <Tip>
 Begin with a smaller allocation, inspect the difference between your fills and the source trader's fills, and adjust only after understanding the account's behavior.
 </Tip>
+
+[Portfolio Overview](/guide/dashboard) · [Copy Trading](/guide/copy-trading)

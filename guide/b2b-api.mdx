@@ -305,6 +305,12 @@ Webhook handling expectations:
 - assume retries and duplicate deliveries are possible
 - rely only on Owly's external event fields and business semantics, not internal service names or internal state machines
 
+A callback may repeat or arrive out of order. Match it to the instance using agreed identifiers, reconcile with status and avoid repeating side effects. If start times out, query by instance name first. If no name was returned, keep the request time and a redacted reference for partner support before retrying. A notification alone does not prove all positions closed.
+
+### Example of duplicate delivery
+
+Two status notifications for the same instance arrive after a stop request. Check its status once and reconcile the latest result before acting. An instance name alone cannot distinguish all events.
+
 ## Strategy Lifecycle Endpoints
 
 ### Get Status

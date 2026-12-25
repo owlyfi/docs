@@ -4,7 +4,7 @@ description: "Create, fund, and manage a perpetual grid using the current Owly i
 icon: "sliders"
 ---
 
-Open **Trading Bots → Grid Trading** at [Grid Trading](https://app.owly.fi/trading-bots/grid). Sign in before managing bots.
+[Grid trading](https://app.owly.fi/trading-bots/grid)
 
 ## Current support
 
@@ -63,12 +63,6 @@ Increasing the grid count divides investment across more orders. A larger grid c
 
 Take-profit and stop-loss triggers leave normal grid maintenance and initiate risk exit. Execution can be delayed, rejected, or partially filled. A stop, close request, or risk threshold does not guarantee an immediate fill or a fixed final loss.
 
-## UI settings and API compatibility
-
-The current form sends total investment as `total_invest`. It does not ask for a per-order `order_size` or a separate `bootstrap_size`; older configurations may still contain those fields. Do not treat an old per-order example as the current investment input.
-
-New grid configurations use `account_mode: "auto"` unless an existing configuration already specifies a mode. The editor does not offer an account-mode selector, so this is separate from any Unified Account setup required when adding the account.
-
-The payload retains compatibility with `trailing_up_limit` and `trailing_down_limit`, and can read historical trailing values. Both trailing controls are currently disabled in the UI; newly created form values leave them at `0`. A field being accepted or retained by the backend does not mean users can enable it in the editor. Likewise, backend parameters such as `rebalance_tolerance_bps` are not current editable form controls.
+Trailing is currently unavailable. Verify the fixed range, total investment and initial position before starting.
 
 See [Account Type](/guide/account-types) for account setup and [Fees](/faq/fees) for trading costs.

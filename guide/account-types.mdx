@@ -16,22 +16,22 @@ A leaked API Wallet can still enable malicious trading and losses. Do not fund i
 
 ## Then separate Owly login from trading accounts
 
-Owly uses “sub-account” as a general label for the trading accounts you manage. The creation page shows three types: **API Wallet**, **Hyperliquid Sub-account**, and **On-chain Lending (Alpha)**. Hyperliquid Sub-account imports an existing native sub-account or creates one when the master account is eligible. On-chain Lending creates or connects a LeverAcc protocol account through an embedded interface.
+Owly groups trading accounts under “sub-accounts”. Choose **Sub-Account (Agent Wallet)** to let an API Wallet (also called an Agent Wallet) sign trades for a separate trading wallet. Choose **Hyperliquid Sub-Account** to import an existing native sub-account or create one if eligible. **On-chain Lending** (Alpha) connects a new or existing LeverAcc account.
 
 - **Owly main account**: the wallet used to sign in to Owly and manage accounts.
 - **Trading account**: the account that holds your Hyperliquid trading funds and positions.
 - **API Wallet**: an authorized signing agent for a trading account, not that funded trading account itself.
 
-**Your Owly main account and trading account can use the same wallet address.** You can also sign in with one address and add another as a separate trading account. With separate addresses, check the login, funding, and signing addresses individually. Using one address does not require creating a second wallet account.
+When adding a new Agent Wallet sub-account, use a trading address different from both your Owly main address and your current login address. This applies even if you select a wallet you already own. If the addresses conflict, switch wallets and reconnect. For a native Hyperliquid sub-account, its master wallet authorizes both creation and import.
 
-**All three types share a limit of 10 active trading accounts under one Owly main account.** For example, 9 API Wallet or Hyperliquid Sub-account accounts plus 1 active On-chain Lending account reach this limit. Hyperliquid's native sub-account eligibility and quota below are separate.
+All three types count toward one active trading account limit. Defaults are 1 for standard and 10 for [Prime](/guide/membership). At 1/1 or 10/10 there is no slot left. Check your own allowance for exceptions. Existing accounts may remain while additions are blocked. Check positions before removing anything.
 
 ## Compare the three options
 
 | Type | When it fits | What to prepare | What to consider |
 |:--|:--|:--|:--|
-| **API Wallet** | You want to trade with a Hyperliquid main account you control; suitable for most new users | The trading wallet, connected in Owly to sign authorizations | Each trading account uses a separate Hyperliquid master address; it can match your Owly login address |
-| **Hyperliquid Sub-account** | You want to manage a native Hyperliquid sub-account under its master account | The master wallet and an existing sub-account, or eligibility to create one; Owly generates the dedicated API Wallet | Hyperliquid's eligibility and capacity checks apply to new sub-accounts |
+| **Sub-Account (Agent Wallet)** | You want to trade with a Hyperliquid main account you control; suitable for most new users | A separate EVM wallet that holds your funds and signs approvals | Use a different trading address for each sub-account. Never deposit to the API Wallet. |
+| **Hyperliquid Sub-Account** | You want to manage a native Hyperliquid sub-account under its master account | The master wallet and an existing sub-account, or eligibility to create one; Owly generates the dedicated API Wallet | Hyperliquid's eligibility and capacity checks apply to new sub-accounts |
 | **On-chain Lending (Alpha)** | You want to use collateral to borrow USDC through LeverAcc for trading | A funding wallet with the USDC and gas assets requested by setup, or an existing LeverAcc trading account | Alpha; creation, binding, borrowing, and starting a strategy are separate actions |
 
 ## API Wallet limits and removing unused authorizations
@@ -64,9 +64,11 @@ For **API Wallet and Hyperliquid Sub-account** accounts, the scheduled expiry ch
 
 ## Owly's API Wallet account type
 
-This type uses **a separate Hyperliquid master account—an EVM address holding the funds**. It is not a native Hyperliquid sub-account. To add multiple trading accounts of this type, prepare different master addresses, rather than creating several API Wallets for one master. One of these trading accounts can use your Owly login address; “separate” does not require a different address from your login.
+For an account already listed in Owly, open its details and check the trading address and authorization status before updating access. You do not need to add it again to renew an authorization.
 
-Choose **API Wallet**, enter an account name, and **Connect** the wallet for your Hyperliquid trading account. Verify the displayed address; it can equal your Owly login address. If the address is not yet activated on Hyperliquid, use the funding prompt and wait for activation before continuing. An agent, vault, or native sub-account address cannot be used as the owning wallet for this type. There is no API Wallet private key field in this setup flow.
+From Create Sub-Account choose Sub-Account (Agent Wallet) for this guide. It uses an API Wallet as trading agent. Verify the main account and name. Choose Use Wallet for an existing trading wallet or Create Wallet only if offered and you need another. Review the address before proceeding. Your options vary with how you signed in.
+
+Check the trading address in the funding step. Your login wallet’s balance does not move there automatically.
 
 Owly checks whether the trading account uses **Unified Account** mode and asks you to enable it by signing if needed. It then generates and securely stores an API Wallet, displays its public address, and asks the connected trading wallet to authorize it. Complete any required **Builder fee authorization** after reviewing the fee limit. Confirmed authorizations are skipped.
 
@@ -78,7 +80,7 @@ For your first account, follow [Quick Start](/guide/quick-start) to prepare, fun
 
 ## Hyperliquid Sub-account
 
-This is a **native sub-account** under a Hyperliquid master, distinct from the separate master accounts above. Under [Hyperliquid's rules](https://hyperliquid.gitbook.io/hyperliquid-docs/trading/sub-accounts), reaching **$100,000 in trading volume** unlocks up to **10** sub-accounts. Every additional **$100,000,000 in volume** adds one, up to **50**. Ten is therefore the base quota, not Hyperliquid's final hard cap. This quota is separate from Owly's account limit described above.
+As of 2026-12-22, [Hyperliquid](https://hyperliquid.gitbook.io/hyperliquid-docs/trading/sub-accounts) allows up to 10 native sub-accounts at USD 100,000 cumulative master volume, then 1 more per additional USD 100 million, up to 80. Owly’s creation form currently calculates up to 50. Import slots and API Wallet approvals are separate.
 
 Sign in to Owly with the Hyperliquid master wallet that owns the sub-account, then choose **Hyperliquid Sub-account** to load that wallet's sub-accounts. Select an existing sub-account and enter a name. Owly checks the master account's Unified Account mode, requests an enablement signature if needed, and generates and stores a dedicated API Wallet for this import. Review the generated API Wallet address, then use the **master wallet** to complete the API Wallet authorization and any required Builder fee authorization. You do not need to create an API Wallet on Hyperliquid or enter its private key. An already added sub-account cannot be selected again.
 
@@ -92,7 +94,7 @@ To delegate management, continue with the [Asset Owner Guide](/guide/owner-guide
 
 ## On-chain Lending (Alpha)
 
-**On-chain Lending** connects a LeverAcc account for trading using USDC borrowed against collateral. Choose **On-chain Lending (Alpha)** directly in the account type selector.
+On-chain Lending connects a LeverAcc account for trading using USDC borrowed against collateral. Choose On-chain Lending (Alpha) directly in the account type selector.
 
 <Warning>
 This account type is in **Alpha**. An account with a verified project binding and valid execution authorization can be selected for copy trading. The current Grid Bot account selector excludes LeverAcc accounts. Adding the account does not start a strategy or borrow funds automatically. Availability depends on the application's current configuration and protocol checks.
@@ -119,5 +121,7 @@ The old Owly managed account type (`sub`) is retired for creation, deposits, int
 - A leaked API Wallet can enable malicious trading and losses. If compromised, stop the associated bot and revoke the authorization on Hyperliquid. For expiry or replacement, follow Owly's account-management update prompts.
 
 <Card title="Quick Start" href="/guide/quick-start" icon="rocket">
-Choose the same-address or separate-trading-address path and add your account step by step.
+Choose a separate trading wallet or create one if offered. Check the funding address, activation and approvals.
 </Card>
+
+[Asset Management](/guide/asset-management) · [Prime membership, payment and expiry](/guide/membership)

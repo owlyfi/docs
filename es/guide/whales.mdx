@@ -1,0 +1,35 @@
+---
+title: "Ballenas y mapas de posiciones de Hyperliquid"
+description: "Posición neta, cambios, sesgo y calidad de la señal"
+icon: "chart-line"
+---
+
+## ¿De quién son las posiciones?
+
+El [gráfico del activo](https://app.owly.fi/signals/hyperliquid/btc) muestra las posiciones de las «ballenas» en el mercado elegido. Son cuentas de Hyperliquid seleccionadas por el tamaño de su capital. La muestra puede cambiar y no representa a todo el mercado. Un neto positivo indica posición larga y uno negativo, corta. Dos posiciones grandes pueden compensarse hasta cero. Distingue monedas, unidades del subyacente y valor nocional en USD, que puede subir solo por el precio. La exposición neta ajustada indica dirección y no permite reconstruir el total bruto.
+
+## Nivel y cambio
+
+Con la misma muestra y unidad, 60 largos y 100 cortos dan −40. Abrir 30 largos o cerrar 30 cortos deja −10. El cambio es +30 en ambos casos y la posición sigue siendo corta. Un cambio de −30 en cortos aporta +30 al neto. Pasar de +80 a +20 supone bajar 60 y seguir en largo. Puede deberse al cierre de largos o al aumento de cortos. El agregado no identifica operaciones individuales.
+
+La posición es una foto del saldo, distinta del volumen negociado. Consulta el último intervalo completo. Cambiar la muestra puede alterar el total aunque los miembros que permanecen no operen. Superar una media o banda, o tener un valor estandarizado alto, indica posición relativa sin predecir giros.
+
+## Sesgo y calidad
+
+Un valor positivo de Whale L/S Bias indica un sesgo hacia los largos y uno negativo, hacia los cortos. Cuanto más se aleja de cero, más fuerte es el sesgo. Pasar de +10% a +15% supone un aumento de 5 puntos porcentuales.
+
+Signal Quality (sobre 100) permite comparar la calidad de las señales de distintos activos en un mismo mapa. Una puntuación más alta indica un mejor rendimiento histórico de la estrategia asociada a la señal, ajustado por volatilidad. La puntuación no indica dirección. Por ejemplo, 85 puntos y un sesgo de −20% indican una valoración histórica alta y un sesgo actual hacia los cortos. Ninguna de las dos medidas predice la rentabilidad ni la tasa de aciertos. Aunque coincidan la posición neta y la puntuación, comprueba el sesgo y la fecha.
+
+Si falta la puntuación o el sesgo, no interpretes el dato ausente como cero ni como neutral. Un sesgo válido de cero es neutral. Una puntuación de cero tampoco indica dirección. Si falla la carga, vuelve a intentarlo y comprueba la hora de observación.
+
+## Tiempo
+
+1H, 4H y 1D indican el intervalo por punto. El zoom cambia el tramo visible. Las horas siguen al navegador y las velas diarias aquí usan UTC. Distingue la vela anterior de su EMA de 3 períodos. Al compensarse los cambios, una contribución puede ser negativa o superar el 100%. Una base casi nula o datos ausentes pueden dejar el cociente en blanco. Una SMA de 30 velas solo cubre 30 días en el gráfico diario. La consulta cada minuto puede mostrar precios nuevos con posiciones anteriores.
+
+## Cómo leer los mapas
+
+[Cripto](https://app.owly.fi/signals/hyperliquid/portfolio) y [acciones](https://app.owly.fi/signals/hyperliquid/portfolio-stock) ordenan por valor absoluto del nocional neto y conservan el signo. Un corto grande puede liderar. Compara con hace unas 24 horas en la zona indicada. Si otros bajan, un activo sin cambios puede subir de puesto. Comprueba la hora tras un error. Ordenar por calidad o sesgo cambia el criterio. Distingue las barras actuales de las medias ajustables de 7, 10 y 15 días por defecto.
+
+Subir de puesto no prueba entradas de capital. En [trade.xyz](https://docs.trade.xyz/perpetuals/mechanics/oracle-price/) un perpetuo puede moverse con la bolsa cerrada y saltar al reabrir. Revisa contrato y fuente de precios. Pueden aparecer activos regulares y Beta. Beta indica pruebas, independientemente del horario, actualidad y acceso. Lab puede limitarse al gráfico individual. Los próximos lanzamientos aún no se abren.
+
+[Cómo consultar las señales](/es/guide/signals) · [Wall Street y ballenas en cadena](/es/guide/flows) · [Terminal comercial](/es/guide/trading-terminal)

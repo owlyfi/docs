@@ -11,22 +11,23 @@ icon: "wrench"
 | La billetera no se puede conectar | Desbloquee la billetera, verifique los permisos del sitio y las extensiones de la competencia y vuelva a intentarlo con la dirección deseada |
 | Cartera con firma incorrecta | Compare las direcciones de inicio de sesión, propietario comercial y financiación de Owly. Pueden diferir; volver a la billetera solicitada por el paso actual |
 | API La configuración de la billetera solicita financiación | La dirección propietaria aún no está activada en Hyperliquid. Complete el depósito integrado y espere la activación antes de la cuenta unificada y la autorización API |
-| Dirección rechazada como propietario | Utilice la billetera del usuario propietario Hyperliquid, en lugar de una dirección de agente, bóveda o subcuenta nativa |
+| Dirección rechazada como propietario | Utilice la billetera del usuario propietario Hyperliquid, en lugar de una dirección de agente, bóveda o subcuenta nativa. Al añadir una subcuenta con cartera de agente, elige una dirección de trading distinta tanto de la dirección principal de Owly como de la de inicio de sesión actual. Esta regla también se aplica si eliges una cartera que ya tienes. Si hay un conflicto, cambia de cartera y vuelve a conectarte. Para crear o importar una subcuenta nativa de Hyperliquid se necesita la autorización de su cartera principal. |
 | No hay ninguna subcuenta nativa disponible | Verifique el maestro que inició sesión, actualice la lista y use la opción de creación solo cuando se aprueben las comprobaciones de elegibilidad y capacidad. |
-| Se alcanzó el límite de cuenta | Los tres tipos admitidos comparten el límite de cuentas comerciales 10 activas Owly |
+| Se alcanzó el límite de cuenta | Los tres tipos comparten un cupo de cuentas de trading activas. Por defecto es 1 en el plan normal y 10 en [Prime](/es/guide/membership). Con 1/1 o 10/10 no quedan plazas. Comprueba tu cupo individual. Conservar cuentas no implica poder añadir otras. Revisa posiciones antes de eliminarlas. |
 | API La autorización de la billetera falla | Revise su vencimiento y las ranuras de billetera Hyperliquid API disponibles, luego complete la autorización pendiente con el maestro correcto |
 
 Una sesión de inicio de sesión Owly vencida y una autorización comercial Hyperliquid vencida son problemas diferentes. Vuelva a conectarse e inicie sesión en el primero; actualizar la autorización comercial de la cuenta para este último.
 
 ## Depósitos, permutas y retiros
 
-- **Utilice el punto de entrada correcto.** Cambie los fondos de la billetera propietaria que haya iniciado sesión; Las cuentas vinculan API usuarios de billetera y subcuenta nativa a Hyperliquid. Los botones LeverAcc abren su interfaz integrada. Consulte [Gestión de activos](/es/guide/asset-management).
-- **Red o activo incorrecto:** el flujo comercial integrado utiliza Arbitrum una red principal y depósitos USDC, con una preparación opcional de USDT a USDC. LeverAcc HYPE pertenece a HyperEVM. Verifique la red y el token reales de la transacción.
-- **Intercambio no disponible:** Los intercambios sin gas dependen de la configuración del proveedor, los métodos de aprobación admitidos, los saldos y una cotización nueva. Prepare usted mismo el activo requerido si no se ofrece una cotización respaldada.
-- **ETH preparado pero aún falta HYPE:** LeverAcc los verifica de forma independiente. Complete la preparación restante y vuelva a verificar los saldos.
-- **Envío pendiente o desconocido:** reanuda la operación original y verifica el estado. Utilice su hash de transacción de origen cuando se le solicite; no envíe otra transacción hasta que se conozca el resultado.
-- **Retiro rechazado:** verifique la identidad del monedero propietario, el modo de cuenta unificada, el saldo retirable y las tarifas reales. El monto de la operación debe exceder tanto 0.2 USDC como la tarifa aplicable.
-- **Depósito no visible:** compare la dirección de la cuenta financiada, la transacción de origen y el saldo de destino. Un envío exitoso de la billetera no prueba el crédito en Hyperliquid.
+Para abrir una cuenta, verifica la cartera de trading y la red en [Inicio rápido](/es/guide/quick-start). Si ya tienes una, selecciónala en [Cuentas](https://app.owly.fi/accounts) y consulta en [Gestión de activos](/es/guide/asset-management) cómo depositar, retirar o transferir.
+
+- **Red o activo incorrecto** — En la terminal se deposita USDC en la red principal Arbitrum One. Si tienes USDT, puedes cambiarlo antes por USDC. LeverAcc requiere HYPE en HyperEVM. Comprueba la red y el token de la operación.
+- **Cambio no disponible** — El cambio sin gas depende de la configuración del servicio, los métodos de autorización admitidos, el saldo y la cotización vigente. Si no hay una oferta compatible, prepara los activos necesarios por tu cuenta.
+- **Tienes ETH pero falta HYPE** — LeverAcc verifica ambos activos por separado. Completa los pasos pendientes y vuelve a comprobar los saldos.
+- **Operación pendiente o sin resultado claro** — Reanuda la operación original y consulta su estado. Si se solicita, usa el hash de la transacción de origen. No repitas el envío hasta conocer el resultado.
+- **Retiro rechazado** — Comprueba que la cartera sea la del titular, el modo de cuenta unificada, el saldo disponible y las comisiones vigentes. El importe del retiro debe superar tanto los 0.2 USDC como la comisión aplicable.
+- **El depósito no aparece** — Revisa la dirección de la cuenta, la transacción de origen y el saldo de destino. Un envío confirmado en la cartera no demuestra que Hyperliquid haya abonado los fondos.
 
 ## Estrategias y acceso a cuentas
 
@@ -37,15 +38,23 @@ Una sesión de inicio de sesión Owly vencida y una autorización comercial Hype
 | LeverAcc falta en la cuadrícula | El selector de cuenta actual de Grid Bot excluye las cuentas LeverAcc |
 | Operaciones no copiadas | Verifique el estado del bot, la validez de la autorización, la garantía disponible, los mercados habilitados, los filtros de monedas, los tamaños mínimos y la actividad de la fuente |
 | Diferentes tamaños de posición o precios de entrada | La tasa de copia, el movimiento del mercado, el redondeo, los filtros configurados y la disponibilidad de márgenes pueden cambiar la ejecución |
-| Se eliminó el administrador pero el bot aún se ejecuta | Eliminar el acceso de administración no detiene a los bots. El propietario debe detener o cerrar el bot por separado. |
-| Controles de seguimiento de cuadrícula deshabilitados | El seguimiento no está disponible actualmente en la interfaz de usuario; Los campos de backend guardados no lo habilitan aquí. Los umbrales |
+| Se eliminó el gestor pero el bot aún se ejecuta | Eliminar el acceso de administración no detiene a los bots. El propietario debe detener o cerrar el bot por separado. |
+| Controles de seguimiento de cuadrícula deshabilitados | El seguimiento del rango no está disponible. Revisa el rango fijo, la inversión total y la posición inicial antes de iniciar. |
 
 SL/TP no son valores predeterminados de protección que se completan automáticamente. Verifique la configuración guardada y [Gestión de riesgos](/es/advantages/risk-management).
 
 ## Balanzas y gráficos
 
-Compare la misma dirección de cuenta comercial y período de tiempo. El valor de la cuenta no es saldo retirable. ROI puede no estar disponible cuando no se puede establecer el alcance de la valoración o el historial de flujo de efectivo; no debe leerse como cero. Actualice y verifique [Portfolio & Navigation](/es/guide/dashboard) para ver las definiciones de métricas.
+Compare la misma dirección de cuenta comercial y período de tiempo. El valor de la cuenta no es saldo retirable. ROI puede no estar disponible cuando no se puede establecer el alcance de la valoración o el historial de flujo de efectivo; no debe leerse como cero. Actualice y verifique [Descripción general de la cartera](/es/guide/dashboard) para ver las definiciones de métricas.
 
 ## Soporte
 
 Póngase en contacto con [Telegram soporte](https://t.me/owlyfi_support) o [support@owly.fi](mailto:support@owly.fi). Incluya direcciones de cuentas públicas, hora de emisión, red, hashes de transacciones y capturas de pantalla redactadas. Nunca envíe claves privadas, frases iniciales, tokens de sesión ni copias de seguridad de billetera.
+
+## ¿Sin datos?
+
+Si falta el gráfico comprueba permisos y fecha. Para pagos pendientes revisa el pedido. Si falta un aviso comprueba la estrategia.
+
+Inicia sesión en [Señales](https://app.owly.fi/signals) incluso con un enlace compartido. Sin el permiso correspondiente, el historial de ciertos activos de Hyperliquid termina **hace unos 30 días**. Los últimos 30 días pueden aparecer en blanco. Los mapas, Wall Street y Onchain requieren acceso. Consulta [Prime](/es/guide/membership) para ver los datos recientes y mercados incluidos. Si falla la consulta de permisos, vuelve a intentarlo.
+
+[Cómo consultar las señales](/es/guide/signals) · [Ballenas y mapas de posiciones de Hyperliquid](/es/guide/whales) · [Wall Street y ballenas en cadena](/es/guide/flows) · [Suscripción Prime, pago y vencimiento](/es/guide/membership)
